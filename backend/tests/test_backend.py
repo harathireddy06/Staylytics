@@ -5,15 +5,19 @@ from __future__ import annotations
 import json
 import shutil
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from fastapi.testclient import TestClient
 
 from app.ai.complaint_classifier import classify_complaint, classify_with_rules
+from app.ai import complaint_intelligence
 from app.config import DATA_DIR, get_settings
 from app.main import create_app
+from app.routes import complaint_intelligence_routes
 from app.services.assignment_service import assign_department
 from app.storage.storage_service import (
+    StorageRecordConditionError,
     StorageService,
     get_storage_service,
     set_storage_service,
@@ -74,6 +78,24 @@ def test_storage_service_persistence_and_corrupt_recovery(tmp_path: Path):
     reloaded = StorageService(storage_dir=storage_dir)
     assert len(reloaded.get_all_records("complaints.json")) == 1
     assert reloaded.get_record_by_id("complaints.json", "CMP-TEST-1")["status"] == "Assigned"
+    reloaded.add_record(
+        "complaints.json",
+        {"complaint_id": "CMP-DELETE-1", "status": "Assigned"},
+        id_field="complaint_id",
+    )
+    with pytest.raises(StorageRecordConditionError):
+        reloaded.delete_record(
+            "complaints.json",
+            "CMP-DELETE-1",
+            condition=lambda record: record.get("status") == "Resolved",
+        )
+    assert reloaded.get_record_by_id("complaints.json", "CMP-DELETE-1") is not None
+    deleted = reloaded.delete_record(
+        "complaints.json",
+        "CMP-DELETE-1",
+        condition=lambda record: record.get("status") == "Assigned",
+    )
+    assert deleted["complaint_id"] == "CMP-DELETE-1"
 
     (storage_dir / "feedback.json").write_text("{invalid json", encoding="utf-8")
     recovered = reloaded.read_json("feedback.json")
@@ -134,6 +156,16 @@ def test_server_side_auth_register_login_refresh_logout_and_rbac(isolated_client
         },
     )
     assert bad_role.status_code == 403
+    missing_staff_department = client.post(
+        "/auth/register",
+        json={
+            "full_name": "Staff Without Department",
+            "email": "staff-no-department@example.com",
+            "password": "Password123",
+            "role": "staff",
+        },
+    )
+    assert missing_staff_department.status_code == 422
 
     # Register Guest A
     reg_a = client.post(
@@ -204,6 +236,7 @@ def test_server_side_auth_register_login_refresh_logout_and_rbac(isolated_client
                 "email": "tech@example.com",
                 "password": "Password123",
                 "role": "staff",
+                "department": "Maintenance Department",
                 "invite_code": settings.STAFF_INVITE_CODE,
             },
         )
@@ -345,10 +378,115 @@ def test_complaint_validation_and_image_upload_security(isolated_client):
         uploaded_file.unlink()
 
 
+def test_guest_only_submission_and_department_scoped_staff_access(isolated_client):
+    """Verify guest-only intake and exact department checks for staff reads and updates."""
+    client, store = isolated_client
+    guest_headers = _login_headers(client, "guest@staylytics.demo", "GuestPass123")
+    staff_headers = _login_headers(client, "staff@staylytics.demo", "StaffPass123")
+    manager_headers = _login_headers(client, "manager@staylytics.demo", "ManagerPass123")
+
+    staff_submission = client.post(
+        "/complaints",
+        headers=staff_headers,
+        json={"room_number": "101", "description": "A test issue from staff."},
+    )
+    assert staff_submission.status_code == 403
+    assert client.post(
+        "/complaints/upload-image",
+        headers=staff_headers,
+        files={"file": ("image.png", b"\x89PNG\r\n\x1a\n", "image/png")},
+    ).status_code == 403
+
+    store.write_json(
+        "complaints.json",
+        [
+            {
+                "complaint_id": "CMP-HK-PRIVATE",
+                "submitted_by_user_id": "another-guest",
+                "status": "Assigned",
+                "department": "Housekeeping Department",
+                "department_id": "DEPT-HK",
+                "description": "A housekeeping complaint.",
+                "created_at": "2025-01-01T10:00:00+00:00",
+                "is_sample_data": False,
+            }
+        ],
+    )
+    assert client.get("/complaints/CMP-HK-PRIVATE", headers=staff_headers).status_code == 403
+    assert client.get("/complaints/CMP-HK-PRIVATE/track", headers=staff_headers).status_code == 403
+    assert client.get(
+        "/complaints/CMP-HK-PRIVATE/root-cause", headers=staff_headers
+    ).status_code == 403
+    assert client.patch(
+        "/complaints/CMP-HK-PRIVATE/status",
+        headers=staff_headers,
+        json={"status": "In Progress"},
+    ).status_code == 403
+    assert client.post(
+        "/recovery/simulate",
+        headers=staff_headers,
+        json={"complaint_id": "CMP-HK-PRIVATE"},
+    ).status_code == 403
+    staff_list = client.get("/complaints?include_sample=false", headers=staff_headers).json()
+    assert staff_list["total"] == 0
+    assert client.get("/complaints/CMP-HK-PRIVATE", headers=manager_headers).status_code == 200
+    assert client.get("/complaints/CMP-HK-PRIVATE", headers=guest_headers).status_code == 403
+
+
+def test_manager_only_resolved_complaint_deletion_invalidates_patterns(isolated_client):
+    """Reject pending deletion; delete resolved cases and invalidate their derived cache."""
+    client, store = isolated_client
+    guest_headers = _login_headers(client, "guest@staylytics.demo", "GuestPass123")
+    staff_headers = _login_headers(client, "staff@staylytics.demo", "StaffPass123")
+    manager_headers = _login_headers(client, "manager@staylytics.demo", "ManagerPass123")
+    complaint_id = "CMP-DELETE-ME"
+    store.write_json(
+        "complaints.json",
+        [
+            {
+                "complaint_id": complaint_id,
+                "status": "Assigned",
+                "department": "Maintenance Department",
+                "department_id": "DEPT-MAINT",
+                "description": "The air conditioner is not cooling.",
+                "created_at": "2025-01-01T10:00:00+00:00",
+                "is_sample_data": False,
+            }
+        ],
+    )
+    store.write_json(
+        "complaint_patterns.json",
+        {
+            "generated_at": "2025-01-01T10:00:00+00:00",
+            "clusters": [{"complaint_ids": [complaint_id]}],
+            "embedding_cache": {complaint_id: {"vector": [0.1]}},
+        },
+    )
+
+    assert client.delete(f"/complaints/{complaint_id}", headers=guest_headers).status_code == 403
+    assert client.delete(f"/complaints/{complaint_id}", headers=staff_headers).status_code == 403
+    assert client.delete(f"/complaints/{complaint_id}", headers=manager_headers).status_code == 409
+    store.update_record(
+        "complaints.json",
+        complaint_id,
+        {"status": "Resolved"},
+        id_field="complaint_id",
+    )
+    deleted = client.delete(f"/complaints/{complaint_id}", headers=manager_headers)
+    assert deleted.status_code == 200
+    assert store.get_record_by_id("complaints.json", complaint_id) is None
+    patterns = store.read_json("complaint_patterns.json")
+    assert patterns["generated_at"] is None
+    assert patterns["clusters"] == []
+    assert complaint_id not in patterns["embedding_cache"]
+
+
 def test_complaint_dna_semantic_clustering_and_root_cause(isolated_client):
     """Test Complaint DNA grouping for semantically similar AC complaints and root-cause hypotheses."""
     client, store = isolated_client
+    guest_headers = _login_headers(client, "guest@staylytics.demo", "GuestPass123")
     staff_headers = _login_headers(client, "staff@staylytics.demo", "StaffPass123")
+    manager_headers = _login_headers(client, "manager@staylytics.demo", "ManagerPass123")
 
     store.write_json("complaints.json", [])
     ac_descriptions = [
@@ -360,13 +498,13 @@ def test_complaint_dna_semantic_clustering_and_root_cause(isolated_client):
     for room, desc in ac_descriptions:
         r = client.post(
             "/complaints",
-            headers=staff_headers,
+            headers=guest_headers,
             json={"room_number": room, "description": desc},
         )
         assert r.status_code == 201
         created_ids.append(r.json()["complaint_id"])
 
-    dna_resp = client.get("/dna/patterns", headers=staff_headers)
+    dna_resp = client.get("/dna/patterns", headers=manager_headers)
     assert dna_resp.status_code == 200
     dna = dna_resp.json()
     assert dna["total_complaints_analyzed"] == 3
@@ -380,7 +518,7 @@ def test_complaint_dna_semantic_clustering_and_root_cause(isolated_client):
     patterns_file = store.read_json("complaint_patterns.json")
     assert len(patterns_file.get("embedding_cache", {})) == 3
 
-    rc_resp = client.get("/root-cause/analyze?use_ai_refinement=false", headers=staff_headers)
+    rc_resp = client.get("/root-cause/analyze?use_ai_refinement=false", headers=manager_headers)
     assert rc_resp.status_code == 200
     rc = rc_resp.json()
     assert rc["hypothesis_count"] >= 1
@@ -391,12 +529,13 @@ def test_complaint_dna_semantic_clustering_and_root_cause(isolated_client):
 def test_recovery_simulator_and_management_approval(isolated_client):
     """Test POST /recovery/simulate and manager-only approval workflow."""
     client, _ = isolated_client
+    guest_headers = _login_headers(client, "guest@staylytics.demo", "GuestPass123")
     staff_headers = _login_headers(client, "staff@staylytics.demo", "StaffPass123")
     mgr_headers = _login_headers(client, "manager@staylytics.demo", "ManagerPass123")
 
     comp = client.post(
         "/complaints",
-        headers=staff_headers,
+        headers=guest_headers,
         json={"room_number": "314", "description": "The AC in my room is not working."},
     ).json()
 
@@ -435,21 +574,39 @@ def test_recovery_simulator_and_management_approval(isolated_client):
     assert approve_resp.status_code == 200
     assert approve_resp.json()["recovery"]["approval_status"] == "Approved"
 
+    reject_sim = client.post(
+        "/recovery/simulate",
+        headers=staff_headers,
+        json={"complaint_id": comp["complaint_id"]},
+    ).json()
+    reject_resp = client.post(
+        "/recovery/reject",
+        headers=mgr_headers,
+        json={"recovery_id": reject_sim["recovery_id"], "rejection_notes": "Not suitable."},
+    )
+    assert reject_resp.status_code == 200
+    assert reject_resp.json()["recovery"]["approval_status"] == "Rejected"
+    assert client.post(
+        "/recovery/reject",
+        headers=mgr_headers,
+        json={"recovery_id": reject_sim["recovery_id"]},
+    ).status_code == 400
+
 
 def test_dashboard_analytics_endpoints(isolated_client):
     """Test dashboard summary, department performance, and trends endpoints."""
     client, _ = isolated_client
-    staff_headers = _login_headers(client, "staff@staylytics.demo", "StaffPass123")
+    mgr_headers = _login_headers(client, "manager@staylytics.demo", "ManagerPass123")
 
-    summary = client.get("/dashboard/summary", headers=staff_headers).json()
+    summary = client.get("/dashboard/summary", headers=mgr_headers).json()
     assert summary["total_complaints"] >= 30
     assert summary["sample_complaint_count"] >= 30
 
-    perf = client.get("/dashboard/department-performance", headers=staff_headers).json()
+    perf = client.get("/dashboard/department-performance", headers=mgr_headers).json()
     assert perf["total_departments"] >= 5
 
     for gran in ("day", "week", "month"):
-        trends = client.get(f"/dashboard/trends?granularity={gran}", headers=staff_headers).json()
+        trends = client.get(f"/dashboard/trends?granularity={gran}", headers=mgr_headers).json()
         assert trends["granularity"] == gran
         assert trends["total_periods"] >= 1
 
@@ -484,15 +641,31 @@ def test_additional_endpoints_multipart_feedback_and_sample_distinction(isolated
         uploaded_file.unlink()
 
     real_only = client.get("/complaints?include_sample=false", headers=staff_headers).json()
+    assert real_only["total"] == 0
+    real_only = client.get("/complaints?include_sample=false", headers=mgr_headers).json()
     assert real_only["total"] == 1
     assert real_only["complaints"][0]["complaint_id"] == cid
 
     reassign_resp = client.patch(
         f"/complaints/{cid}/assign",
-        headers=staff_headers,
+        headers=mgr_headers,
         json={"department_id": "DEPT-GR", "priority": "High", "notes": "Duty manager review"},
     )
     assert reassign_resp.status_code == 200
+
+    unresolved_feedback = client.post(
+        "/complaints/feedback",
+        headers=guest_headers,
+        json={"complaint_id": cid, "rating": 5},
+    )
+    assert unresolved_feedback.status_code == 409
+
+    resolve_resp = client.patch(
+        f"/complaints/{cid}/status",
+        headers=mgr_headers,
+        json={"status": "Resolved", "notes": "Guest concern resolved."},
+    )
+    assert resolve_resp.status_code == 200
 
     fb_resp = client.post(
         "/complaints/feedback",
@@ -505,6 +678,11 @@ def test_additional_endpoints_multipart_feedback_and_sample_distinction(isolated
         },
     )
     assert fb_resp.status_code == 201
+    feedback_status = client.get(
+        f"/complaints/{cid}/feedback", headers=guest_headers
+    )
+    assert feedback_status.status_code == 200
+    assert feedback_status.json()["feedback"]["rating"] == 5
 
     assert client.get("/notifications", headers=staff_headers).status_code == 200
     assert client.get("/recovery/actions", headers=staff_headers).status_code == 200
@@ -523,3 +701,163 @@ def test_additional_endpoints_multipart_feedback_and_sample_distinction(isolated
     assert multi_resp.json()["complaint"]["ml_predictions"] is not None
     assert "predicted_resolution_hours" in multi_resp.json()["complaint"]["ml_predictions"]
     assert "sla_breach_probability" in multi_resp.json()["complaint"]["ml_predictions"]
+
+
+def test_complaint_specific_ai_is_evidence_linked_and_unavailable_is_explicit(
+    isolated_client, monkeypatch
+):
+    """Verify complaint-scoped AI outputs, evidence validation, and provider error handling."""
+    client, store = isolated_client
+    guest_headers = _login_headers(client, "guest@staylytics.demo", "GuestPass123")
+    staff_headers = _login_headers(client, "staff@staylytics.demo", "StaffPass123")
+    created = client.post(
+        "/complaints",
+        headers=guest_headers,
+        json={
+            "room_number": "305",
+            "description": "The air conditioner blows warm air each night.",
+        },
+    )
+    assert created.status_code == 201
+    complaint_id = created.json()["complaint_id"]
+    historical_id = "CMP-HISTORY-1"
+    store.add_record(
+        "complaints.json",
+        {
+            "complaint_id": historical_id,
+            "status": "Resolved",
+            "department": "Maintenance Department",
+            "department_id": "DEPT-MAINT",
+            "description": "A previous room had an air conditioner fault.",
+            "room_number": "306",
+            "created_at": "2025-01-01T10:00:00+00:00",
+            "is_sample_data": False,
+        },
+        id_field="complaint_id",
+    )
+    store.add_record(
+        "recovery_actions.json",
+        {
+            "recovery_id": "REC-HISTORY-1",
+            "complaint_id": historical_id,
+            "approval_status": "Approved",
+            "selected_option_id": "OPT-1",
+            "options": [
+                {
+                    "option_id": "OPT-1",
+                    "title": "Technician inspection",
+                    "description": "Inspect and test the room air conditioner.",
+                }
+            ],
+        },
+        id_field="recovery_id",
+    )
+    store.write_json(
+        "complaint_patterns.json",
+        {
+            "generated_at": "2025-01-01T10:00:00+00:00",
+            "clusters": [
+                {
+                    "pattern_title": "Maintenance temperature issue",
+                    "complaint_ids": [complaint_id],
+                    "dna_signature": {
+                        "primary_category": "Maintenance",
+                        "keywords": ["air conditioner", "warm air"],
+                    },
+                }
+            ],
+            "embedding_cache": {},
+        },
+    )
+
+    monkeypatch.setattr(
+        complaint_intelligence,
+        "get_settings",
+        lambda: SimpleNamespace(active_ai_provider=lambda: "openai"),
+    )
+    monkeypatch.setattr(
+        complaint_intelligence_routes,
+        "find_similar_complaints",
+        lambda **_kwargs: [
+            {"complaint_id": historical_id, "similarity_score": 0.91}
+        ],
+    )
+    root_cause_payload = {
+        "root_cause_hypothesis": "The equipment fault is not confirmed by historical evidence.",
+        "evidence_summary": "Only the guest's current description is available.",
+        "supporting_evidence": [
+            {
+                "complaint_id": complaint_id,
+                "evidence": "air conditioner blows warm air",
+            }
+        ],
+        "related_complaint_ids": [historical_id],
+        "confidence": "High",
+        "investigation_steps": ["Inspect the room unit and record the diagnostic result."],
+    }
+    recommendation_payload = {
+        "recommendations": [
+            {
+                "title": "Inspect the air conditioner",
+                "action_description": "Have a technician inspect the room unit and log the findings.",
+                "action_type": "Technical inspection",
+                "priority": "High",
+                "expected_benefit": "Identifies whether the guest-reported equipment issue is present.",
+                "supporting_complaint_ids": [complaint_id],
+                "estimated_resolution_hours": None,
+                "requires_manager_approval": False,
+            },
+            {
+                "title": "Confirm the room temperature",
+                "action_description": "Measure the room temperature after the unit has been inspected.",
+                "action_type": "Verification",
+                "priority": "Medium",
+                "expected_benefit": "Confirms whether the reported comfort issue has been addressed.",
+                "supporting_complaint_ids": [complaint_id],
+                "estimated_resolution_hours": None,
+                "requires_manager_approval": False,
+            },
+        ]
+    }
+
+    generated_prompts = []
+
+    def fake_generate(prompt, _provider):
+        generated_prompts.append(prompt)
+        return json.dumps(
+            root_cause_payload if "root-cause analysis" in prompt else recommendation_payload
+        )
+
+    monkeypatch.setattr(complaint_intelligence, "_generate_text", fake_generate)
+    root_cause = client.get(
+        f"/complaints/{complaint_id}/root-cause", headers=staff_headers
+    )
+    assert root_cause.status_code == 200, root_cause.text
+    assert root_cause.json()["confidence"] == "Medium"
+    assert root_cause.json()["supporting_evidence"][0]["complaint_id"] == complaint_id
+    assert "Maintenance temperature issue" in generated_prompts[-1]
+    assert "Technician inspection" in generated_prompts[-1]
+
+    recommendations = client.get(
+        f"/complaints/{complaint_id}/recommendations", headers=staff_headers
+    )
+    assert recommendations.status_code == 200, recommendations.text
+    assert len(recommendations.json()["recommendations"]) == 2
+    assert recommendations.json()["recommendations"][0]["estimated_resolution_hours"] is None
+
+    root_cause_payload["supporting_evidence"][0]["evidence"] = "the unit was repaired"
+    invalid_evidence = client.get(
+        f"/complaints/{complaint_id}/root-cause", headers=staff_headers
+    )
+    assert invalid_evidence.status_code == 502
+
+    monkeypatch.setattr(
+        complaint_intelligence,
+        "get_settings",
+        lambda: SimpleNamespace(active_ai_provider=lambda: "local_ml"),
+    )
+    unavailable = client.get(
+        f"/complaints/{complaint_id}/recommendations", headers=staff_headers
+    )
+    assert unavailable.status_code == 503
+    assert "configured Gemini or OpenAI provider" in unavailable.json()["detail"]

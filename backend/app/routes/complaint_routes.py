@@ -12,7 +12,7 @@ from app.schemas import (
     FeedbackCreate,
     UserPublic,
 )
-from app.services.auth_service import get_current_user, require_roles
+from app.services.auth_service import require_roles
 from app.services.complaint_service import (
     ComplaintAccessDeniedError,
     ComplaintNotFoundError,
@@ -34,7 +34,7 @@ router = APIRouter(tags=["Complaints"])
 )
 def create_complaint(
     payload: ComplaintCreate,
-    current_user: UserPublic = Depends(get_current_user),
+    current_user: UserPublic = Depends(require_roles("guest")),
 ):
     """Validate, AI-classify, auto-assign, and store a new guest complaint."""
     try:
@@ -74,7 +74,7 @@ def create_complaint(
 )
 async def upload_complaint_image(
     file: UploadFile = File(...),
-    _current_user: UserPublic = Depends(get_current_user),
+    _current_user: UserPublic = Depends(require_roles("guest")),
 ):
     """Validate uploaded image type, signature, and file size, then store locally."""
     try:
@@ -109,7 +109,7 @@ async def create_complaint_with_image(
     description: str = Form(...),
     guest_name: Optional[str] = Form(default=None),
     image: Optional[UploadFile] = File(default=None),
-    current_user: UserPublic = Depends(get_current_user),
+    current_user: UserPublic = Depends(require_roles("guest")),
 ):
     """Accept multipart form data containing complaint fields and an optional image."""
     saved_image_path: Optional[str] = None
@@ -185,14 +185,31 @@ def seed_samples(
 )
 def submit_feedback(
     payload: FeedbackCreate,
-    current_user: UserPublic = Depends(get_current_user),
+    current_user: UserPublic = Depends(require_roles("guest")),
 ):
     """Store post-resolution guest feedback in feedback.json."""
     try:
-        owner_filter = current_user.user_id if current_user.role == "guest" else None
-        get_complaint(payload.complaint_id, owner_user_id=owner_filter)
+        complaint = get_complaint(
+            payload.complaint_id,
+            owner_user_id=current_user.user_id,
+        )
+        if complaint.get("status") not in ("Resolved", "Closed"):
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="Feedback can be submitted after the complaint is resolved or closed.",
+            )
         store = get_storage_service()
         existing = store.get_all_records("feedback.json")
+        if any(
+            item.get("complaint_id") == payload.complaint_id
+            and item.get("submitted_by_user_id") == current_user.user_id
+            for item in existing
+            if isinstance(item, dict)
+        ):
+            raise HTTPException(
+                status_code=status.HTTP_409_CONFLICT,
+                detail="Feedback has already been submitted for this complaint.",
+            )
         existing_ids = {f.get("feedback_id") for f in existing if isinstance(f, dict)}
         fb_record = {
             "feedback_id": generate_id("FB", existing_ids),
@@ -205,6 +222,37 @@ def submit_feedback(
         }
         store.add_record("feedback.json", fb_record, id_field="feedback_id")
         return {"message": "Feedback recorded.", "feedback": fb_record}
+    except ComplaintNotFoundError as exc:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc))
+    except ComplaintAccessDeniedError as exc:
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail=str(exc))
+    except StorageError as exc:
+        raise HTTPException(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, detail=str(exc))
+
+
+@router.get(
+    "/complaints/{complaint_id}/feedback",
+    summary="Get the signed-in guest's feedback for a complaint",
+)
+def get_my_feedback(
+    complaint_id: str,
+    current_user: UserPublic = Depends(require_roles("guest")),
+):
+    """Return existing feedback without exposing another guest's response."""
+    try:
+        get_complaint(complaint_id, owner_user_id=current_user.user_id)
+        store = get_storage_service()
+        feedback = next(
+            (
+                item
+                for item in store.get_all_records("feedback.json")
+                if isinstance(item, dict)
+                and item.get("complaint_id") == complaint_id
+                and item.get("submitted_by_user_id") == current_user.user_id
+            ),
+            None,
+        )
+        return {"feedback": feedback}
     except ComplaintNotFoundError as exc:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail=str(exc))
     except ComplaintAccessDeniedError as exc:

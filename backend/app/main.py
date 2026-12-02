@@ -17,6 +17,7 @@ from app.routes import (
     ai_routes,
     auth_routes,
     complaint_routes,
+    complaint_intelligence_routes,
     dashboard_routes,
     dna_routes,
     recovery_routes,
@@ -123,6 +124,7 @@ def create_app() -> FastAPI:
     application.include_router(auth_routes.router)
     application.include_router(ai_routes.router)
     application.include_router(complaint_routes.router)
+    application.include_router(complaint_intelligence_routes.router)
     application.include_router(tracking_routes.router)
     application.include_router(dna_routes.router)
     application.include_router(rootcause_routes.router)

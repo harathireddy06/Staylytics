@@ -49,9 +49,9 @@ export default function LoginPage() {
   return (
     <div className="page-center">
       <div className="card auth-card">
-        <div className="brand-badge">HOT-04 · StayLytics</div>
-        <h1>Sign In</h1>
-        <p className="muted">Access the Guest Complaint Portal or Management Intelligence Dashboard.</p>
+        <div className="brand-badge">StayLytics · Guest experience</div>
+        <h1>Welcome back</h1>
+        <p className="muted">Sign in to manage your stay or support your guests.</p>
 
         {error && <div className="alert-error">{error}</div>}
 
@@ -95,7 +95,7 @@ export default function LoginPage() {
         </form>
 
         <div className="demo-box">
-          <div className="demo-title">Hackathon Demo Accounts</div>
+          <div className="demo-title">Try a demo account</div>
           <div className="demo-actions">
             <button
               type="button"
@@ -122,7 +122,7 @@ export default function LoginPage() {
         </div>
 
         <p className="footer-link">
-          New guest or staff member? <Link to="/register">Create an account</Link>
+          New to StayLytics? <Link to="/register">Create an account</Link>
         </p>
       </div>
     </div>

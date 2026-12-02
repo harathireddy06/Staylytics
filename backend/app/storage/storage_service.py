@@ -8,7 +8,7 @@ import os
 import shutil
 import tempfile
 from pathlib import Path
-from typing import Any, Dict, List, Optional, Union
+from typing import Any, Callable, Dict, List, Optional, Union
 
 from filelock import FileLock, Timeout
 
@@ -38,6 +38,10 @@ DEFAULT_FILE_CONTENTS: Dict[str, JSONData] = {
 
 class StorageError(Exception):
     """Raised when local JSON storage encounters an unrecoverable error."""
+
+
+class StorageRecordConditionError(StorageError):
+    """Raised when a record exists but does not satisfy a guarded operation."""
 
 
 class StorageService:
@@ -228,6 +232,44 @@ class StorageService:
             raise StorageError(f"Timed out waiting for lock on {target.name}") from exc
         except json.JSONDecodeError as exc:
             raise StorageError(f"Corrupted JSON in {target.name}: {exc}") from exc
+
+
+    def delete_record(
+        self,
+        filename: str,
+        record_id: str,
+        id_field: str = "complaint_id",
+        condition: Optional[Callable[[Dict[str, Any]], bool]] = None,
+    ) -> Optional[Dict[str, Any]]:
+        """Delete a record under lock, optionally enforcing a condition atomically."""
+        target = self._resolve_path(filename)
+        lock = self._lock_for(target)
+        try:
+            with lock:
+                if not target.exists():
+                    return None
+                raw = target.read_text(encoding="utf-8").strip()
+                records = json.loads(raw) if raw else []
+                if not isinstance(records, list):
+                    raise StorageError(f"Storage file '{filename}' must hold a list.")
+
+                for idx, record in enumerate(records):
+                    if not isinstance(record, dict) or record.get(id_field) != record_id:
+                        continue
+                    if condition is not None and not condition(record):
+                        raise StorageRecordConditionError(
+                            f"Record '{record_id}' does not satisfy the delete condition."
+                        )
+                    deleted = records.pop(idx)
+                    self._atomic_write(target, records)
+                    return deleted
+                return None
+        except Timeout as exc:
+            raise StorageError(f"Timed out waiting for lock on {target.name}") from exc
+        except json.JSONDecodeError as exc:
+            raise StorageError(f"Corrupted JSON in {target.name}: {exc}") from exc
+        except OSError as exc:
+            raise StorageError(f"Failed to delete record from {target.name}: {exc}") from exc
 
 
 # Default singleton storage service

@@ -1667,5 +1667,58 @@
     "created_at": "2026-12-02T07:40:51.003478Z",
     "updated_at": "2026-12-02T07:40:51.003478Z",
     "resolved_at": null
+  },
+  {
+    "complaint_id": "CMP-20261202-B1F6BA",
+    "submitted_by_user_id": "USR-DEMO-STAFF",
+    "guest_name": "Engineering Lead (Demo Staff)",
+    "guest_display_name": "E**** L*** (**** S****",
+    "room_number": "301",
+    "floor": "Floor 3",
+    "description": "Room not cleaned",
+    "image_path": null,
+    "category": "Housekeeping",
+    "subcategory": "Linen & Room Cleanliness",
+    "department": "Housekeeping Department",
+    "department_id": "DEPT-HK",
+    "urgency": "High",
+    "sentiment": "Frustrated",
+    "summary": "Room 301: Room not cleaned",
+    "status": "Assigned",
+    "priority": "High",
+    "classification_source": "local_ml_model",
+    "assignment": {
+      "department_id": "DEPT-HK",
+      "department_name": "Housekeeping Department",
+      "priority": "High",
+      "sla_hours": 1,
+      "assigned_at": "2026-12-02T09:36:49.453612Z",
+      "assignment_reason": "Auto-assigned Housekeeping complaint with High urgency to Housekeeping Department.",
+      "escalation_required": true
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-12-02T09:36:34.521140Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint received and validated."
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-12-02T09:36:34.521140Z",
+        "updated_by": "Auto-Router",
+        "notes": "Auto-assigned Housekeeping complaint with High urgency to Housekeeping Department."
+      }
+    ],
+    "ml_predictions": {
+      "predicted_resolution_hours": 0.96,
+      "sla_breach_probability": 0.602,
+      "predicted_sla_breach": true,
+      "model_source": "RandomForest (local trained)"
+    },
+    "is_sample_data": false,
+    "created_at": "2026-12-02T09:36:34.521140Z",
+    "updated_at": "2026-12-02T09:36:34.521140Z",
+    "resolved_at": null
   }
 ]

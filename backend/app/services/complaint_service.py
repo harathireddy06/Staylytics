@@ -23,7 +23,11 @@ from app.services.notification_service import (
     notify_department_assignment,
     notify_status_change,
 )
-from app.storage.storage_service import StorageService, get_storage_service
+from app.storage.storage_service import (
+    StorageRecordConditionError,
+    StorageService,
+    get_storage_service,
+)
 from app.utils.helpers import (
     extract_floor_from_room,
     generate_complaint_id,
@@ -38,11 +42,31 @@ class ComplaintNotFoundError(Exception):
 
 
 class ComplaintAccessDeniedError(Exception):
-    """Raised when a guest tries to access another guest's complaint."""
+    """Raised when a user tries to access a complaint outside their scope."""
 
 
 class InvalidStatusTransitionError(Exception):
     """Raised when a requested status transition violates workflow rules."""
+
+
+class ComplaintNotDeletableError(Exception):
+    """Raised when a complaint has not reached a deletable status."""
+
+
+def complaint_matches_department(
+    complaint: Dict[str, Any], department: Optional[str]
+) -> bool:
+    """Match an employee department to a complaint's assigned name or identifier."""
+    if department is None:
+        return True
+    requested = department.strip().casefold()
+    if not requested:
+        return False
+    assigned = {
+        str(complaint.get("department") or "").strip().casefold(),
+        str(complaint.get("department_id") or "").strip().casefold(),
+    }
+    return requested in assigned
 
 
 def submit_complaint(
@@ -153,6 +177,7 @@ def list_complaints(
     include_sample: bool = True,
     include_guest_pii: bool = False,
     owner_user_id: Optional[str] = None,
+    assigned_department: Optional[str] = None,
 ) -> List[Dict[str, Any]]:
     """List complaints with optional filtering, sorted newest first."""
     store = storage or get_storage_service()
@@ -161,6 +186,10 @@ def list_complaints(
     filtered: List[Dict[str, Any]] = []
     for rec in records:
         if owner_user_id is not None and rec.get("submitted_by_user_id") != owner_user_id:
+            continue
+        if assigned_department is not None and not complaint_matches_department(
+            rec, assigned_department
+        ):
             continue
         if not include_sample and rec.get("is_sample_data", False):
             continue
@@ -185,6 +214,7 @@ def get_complaint(
     storage: Optional[StorageService] = None,
     include_guest_pii: bool = False,
     owner_user_id: Optional[str] = None,
+    department_filter: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Fetch a single complaint by ID or raise ComplaintNotFoundError / ComplaintAccessDeniedError."""
     store = storage or get_storage_service()
@@ -195,6 +225,12 @@ def get_complaint(
         raise ComplaintAccessDeniedError(
             f"You do not have permission to access complaint '{complaint_id}'."
         )
+    if department_filter is not None and not complaint_matches_department(
+        record, department_filter
+    ):
+        raise ComplaintAccessDeniedError(
+            f"You do not have permission to access complaint '{complaint_id}'."
+        )
     return sanitize_complaint_for_response(record, include_guest_pii=include_guest_pii)
 
 
@@ -202,6 +238,7 @@ def get_complaint_tracking(
     complaint_id: str,
     storage: Optional[StorageService] = None,
     owner_user_id: Optional[str] = None,
+    department_filter: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Return detailed status timeline, SLA status, and tracking metadata."""
     store = storage or get_storage_service()
@@ -209,6 +246,12 @@ def get_complaint_tracking(
     if not record:
         raise ComplaintNotFoundError(f"Complaint '{complaint_id}' was not found.")
     if owner_user_id is not None and record.get("submitted_by_user_id") != owner_user_id:
+        raise ComplaintAccessDeniedError(
+            f"You do not have permission to track complaint '{complaint_id}'."
+        )
+    if department_filter is not None and not complaint_matches_department(
+        record, department_filter
+    ):
         raise ComplaintAccessDeniedError(
             f"You do not have permission to track complaint '{complaint_id}'."
         )
@@ -245,12 +288,19 @@ def update_complaint_status(
     complaint_id: str,
     payload: StatusUpdateRequest,
     storage: Optional[StorageService] = None,
+    department_filter: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Validate status transition and append timestamped status history."""
     store = storage or get_storage_service()
     record = store.get_record_by_id("complaints.json", complaint_id, id_field="complaint_id")
     if not record:
         raise ComplaintNotFoundError(f"Complaint '{complaint_id}' was not found.")
+    if department_filter is not None and not complaint_matches_department(
+        record, department_filter
+    ):
+        raise ComplaintAccessDeniedError(
+            f"You do not have permission to update complaint '{complaint_id}'."
+        )
 
     current_status = record.get("status", "Submitted")
     new_status = payload.status
@@ -309,7 +359,6 @@ def reassign_complaint(
     record = store.get_record_by_id("complaints.json", complaint_id, id_field="complaint_id")
     if not record:
         raise ComplaintNotFoundError(f"Complaint '{complaint_id}' was not found.")
-
     departments = list_departments(storage=store)
     chosen_dept = None
     if payload.department_id:
@@ -363,6 +412,63 @@ def reassign_complaint(
         id_field="complaint_id",
     )
     return sanitize_complaint_for_response(updated or record)
+
+
+def delete_resolved_complaint(
+    complaint_id: str,
+    storage: Optional[StorageService] = None,
+) -> Dict[str, Any]:
+    """Delete only resolved complaints and invalidate derived semantic analysis."""
+    store = storage or get_storage_service()
+    record = store.get_record_by_id("complaints.json", complaint_id, id_field="complaint_id")
+    if not record:
+        raise ComplaintNotFoundError(f"Complaint '{complaint_id}' was not found.")
+    if record.get("status") not in ("Resolved", "Closed"):
+        raise ComplaintNotDeletableError(
+            "Only resolved or closed complaints can be deleted."
+        )
+
+    patterns = store.read_json("complaint_patterns.json")
+    if not isinstance(patterns, dict):
+        patterns = {}
+    cache = patterns.get("embedding_cache", {})
+    if isinstance(cache, dict):
+        cache.pop(complaint_id, None)
+    patterns.update(
+        {
+            "generated_at": None,
+            "total_complaints_analyzed": 0,
+            "cluster_count": 0,
+            "recurring_complaint_count": 0,
+            "clusters": [],
+            "similarity_pairs": [],
+            "department_patterns": {},
+            "floor_patterns": {},
+            "category_patterns": {},
+            "embedding_cache": cache if isinstance(cache, dict) else {},
+        }
+    )
+    store.write_json("complaint_patterns.json", patterns)
+
+    try:
+        deleted = store.delete_record(
+            "complaints.json",
+            complaint_id,
+            id_field="complaint_id",
+            condition=lambda item: item.get("status") in ("Resolved", "Closed"),
+        )
+    except StorageRecordConditionError as exc:
+        raise ComplaintNotDeletableError(
+            "Only resolved or closed complaints can be deleted."
+        ) from exc
+    if not deleted:
+        raise ComplaintNotFoundError(f"Complaint '{complaint_id}' was not found.")
+
+    return {
+        "message": "Resolved complaint deleted successfully.",
+        "complaint_id": complaint_id,
+        "status": deleted.get("status"),
+    }
 
 
 def seed_sample_complaints(

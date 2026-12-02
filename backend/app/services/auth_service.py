@@ -9,6 +9,7 @@ from fastapi import Depends, HTTPException, Request, status
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 
 from app.config import get_settings
+from app.services.assignment_service import list_departments
 from app.schemas import (
     AuthTokenResponse,
     UserLoginRequest,
@@ -123,6 +124,17 @@ def register_user(
 
     requested_role = payload.role
     if requested_role == "staff":
+        department = (payload.department or "").casefold()
+        configured_departments = list_departments(storage=store)
+        if not any(
+            department
+            in {
+                str(item.get("department_name") or "").casefold(),
+                str(item.get("department_id") or "").casefold(),
+            }
+            for item in configured_departments
+        ):
+            raise ValueError("Staff department must match a configured department.")
         is_manager = acting_user is not None and acting_user.role == "manager"
         valid_invite = bool(
             settings.STAFF_INVITE_CODE

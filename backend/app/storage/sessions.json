@@ -68,5 +68,75 @@
     "created_at": "2026-12-02T07:48:11.318829Z",
     "expires_at": "2026-12-09T07:48:11.318774Z",
     "revoked_at": null
+  },
+  {
+    "session_id": "SES-20261202-30EDD7",
+    "user_id": "USR-DEMO-MGR",
+    "role": "manager",
+    "refresh_jti": "85be0672ec8249138584882d83b7868a",
+    "revoked": false,
+    "created_at": "2026-12-02T09:28:43.300701Z",
+    "expires_at": "2026-12-09T09:28:43.300645Z",
+    "revoked_at": null
+  },
+  {
+    "session_id": "SES-20261202-1F1773",
+    "user_id": "USR-DEMO-GUEST",
+    "role": "guest",
+    "refresh_jti": "0f26f39f6dc04891ba0e16f612396847",
+    "revoked": true,
+    "created_at": "2026-12-02T09:35:23.174844Z",
+    "expires_at": "2026-12-09T09:35:23.174789Z",
+    "revoked_at": "2026-12-02T09:35:47.684009Z"
+  },
+  {
+    "session_id": "SES-20261202-1E6C74",
+    "user_id": "USR-DEMO-STAFF",
+    "role": "staff",
+    "refresh_jti": "87a814d1a75845988ec2e04b2fb3a434",
+    "revoked": true,
+    "created_at": "2026-12-02T09:35:51.382630Z",
+    "expires_at": "2026-12-09T09:35:51.382580Z",
+    "revoked_at": "2026-12-02T09:37:06.490871Z"
+  },
+  {
+    "session_id": "SES-20261202-9E6AE4",
+    "user_id": "USR-DEMO-MGR",
+    "role": "manager",
+    "refresh_jti": "e99fc1a8de854f45b347732cd163f55c",
+    "revoked": false,
+    "created_at": "2026-12-02T09:37:08.957485Z",
+    "expires_at": "2026-12-09T09:37:08.957399Z",
+    "revoked_at": null
+  },
+  {
+    "session_id": "SES-20261202-E47FAD",
+    "user_id": "USR-DEMO-MGR",
+    "role": "manager",
+    "refresh_jti": "db37e9274360493989e68913384545e7",
+    "revoked": true,
+    "created_at": "2026-12-02T09:54:56.337000Z",
+    "expires_at": "2026-12-09T09:54:56.336863Z",
+    "revoked_at": "2026-12-02T10:00:35.920211Z"
+  },
+  {
+    "session_id": "SES-20261202-259B92",
+    "user_id": "USR-DEMO-STAFF",
+    "role": "staff",
+    "refresh_jti": "9a0a24351c5a493c829aed5dc6809187",
+    "revoked": false,
+    "created_at": "2026-12-02T10:00:36.594330Z",
+    "expires_at": "2026-12-09T10:00:36.594267Z",
+    "revoked_at": null
+  },
+  {
+    "session_id": "SES-20261202-885685",
+    "user_id": "USR-DEMO-MGR",
+    "role": "manager",
+    "refresh_jti": "6feb880b66444babb82cc59e28e2900f",
+    "revoked": false,
+    "created_at": "2026-12-02T10:15:28.751116Z",
+    "expires_at": "2026-12-09T10:15:28.750854Z",
+    "revoked_at": null
   }
 ]

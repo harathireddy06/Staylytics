@@ -447,6 +447,8 @@ def approve_recovery_action(
     )
     if not record:
         raise KeyError(f"Recovery simulation '{payload.recovery_id}' not found.")
+    if record.get("approval_status") != "Pending Management Approval":
+        raise ValueError("Only pending recovery simulations can be approved.")
 
     valid_option_ids = {opt.get("option_id") for opt in record.get("options", [])}
     if payload.selected_option_id not in valid_option_ids:
@@ -464,6 +466,37 @@ def approve_recovery_action(
             "approved_by": payload.approved_by,
             "approved_at": now_iso,
             "approval_notes": payload.approval_notes,
+        },
+        id_field="recovery_id",
+    )
+    return updated or record
+
+
+def reject_recovery_action(
+    recovery_id: str,
+    rejected_by: str,
+    rejection_notes: Optional[str] = None,
+    storage: Optional[StorageService] = None,
+) -> Dict[str, Any]:
+    """Reject a pending recovery simulation with an auditable manager decision."""
+    store = storage or get_storage_service()
+    record = store.get_record_by_id(
+        "recovery_actions.json", recovery_id, id_field="recovery_id"
+    )
+    if not record:
+        raise KeyError(f"Recovery simulation '{recovery_id}' not found.")
+    if record.get("approval_status") != "Pending Management Approval":
+        raise ValueError("Only pending recovery simulations can be rejected.")
+
+    now_iso = utc_now_iso()
+    updated = store.update_record(
+        "recovery_actions.json",
+        recovery_id,
+        {
+            "approval_status": "Rejected",
+            "rejected_by": rejected_by,
+            "rejected_at": now_iso,
+            "rejection_notes": rejection_notes,
         },
         id_field="recovery_id",
     )

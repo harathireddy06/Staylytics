@@ -11,8 +11,11 @@ FastAPI backend for guest complaint intake, AI classification, automatic departm
 5. **Complaint DNA – Hidden Pattern Detection** (`app/ai/complaint_embeddings.py`, `app/ai/complaint_clustering.py`) using `all-MiniLM-L6-v2` embeddings, cosine similarity, and `DBSCAN` clustering with local embedding caching
 6. **Root-Cause Intelligence** (`app/ai/root_cause_engine.py`) generating unconfirmed, evidence-backed hypotheses
 7. **AI Service Recovery Simulator** (`POST /recovery/simulate`, `POST /recovery/approve`) with rule-based scoring and mandatory management approval
-8. **Management Dashboard APIs** (`GET /dashboard/summary`, `GET /dashboard/department-performance`, `GET /dashboard/trends`)
+8. **Management Dashboard APIs** (`GET /dashboard/summary`, `GET /dashboard/department-performance`, `GET /dashboard/trends`; Manager only)
 9. **Safe Local JSON Storage** (`app/storage/storage_service.py`) using absolute project paths, `filelock`, and atomic temp-file replacement (zero external databases)
+10. **Role-based complaint workflow** — guests submit and track only their own complaints; staff can access only their assigned department; managers can access all departments and delete resolved/closed complaints
+11. **Complaint-specific AI analysis** (`GET /complaints/{complaint_id}/root-cause`, `GET /complaints/{complaint_id}/recommendations`) with evidence references and explicit provider/validation errors
+12. **Recovery decision workflow** (`POST /recovery/approve`, `POST /recovery/reject`) with manager-only decisions
 
 ## Setup Instructions
 
@@ -34,7 +37,7 @@ AI_PROVIDER=gemini
 GEMINI_API_KEY=your_gemini_api_key_here
 ```
 
-> If no API key is configured, the backend automatically uses its built-in rule-based fallback classifier and template engine so all endpoints remain fully operational.
+> If no API key is configured, complaint classification continues to use its local fallback. Complaint-specific root-cause analysis and recommendations require a configured Gemini or OpenAI provider and return `503 Service Unavailable` when one is unavailable; they never substitute canned AI output. The separate recovery simulator is rule-based and marks its values as sample estimates.
 
 ## Running the Backend
 
@@ -71,14 +74,19 @@ python -m pytest -v
 | `GET` | `/complaints` | List complaints with optional filters |
 | `GET` | `/complaints/{complaint_id}` | Get complaint details |
 | `GET` | `/complaints/{complaint_id}/track` | Get status timeline & SLA info |
-| `PATCH` | `/complaints/{complaint_id}/status` | Update status with transition validation |
-| `PATCH` | `/complaints/{complaint_id}/assign` | Manually reassign department or priority |
+| `GET` | `/complaints/{complaint_id}/root-cause` | Generate evidence-linked analysis (Staff/Manager; configured AI required) |
+| `GET` | `/complaints/{complaint_id}/recommendations` | Generate complaint-specific actions (Staff/Manager; configured AI required) |
+| `GET` | `/complaints/{complaint_id}/feedback` | Get the signed-in guest's feedback |
+| `PATCH` | `/complaints/{complaint_id}/status` | Update status with transition validation (Staff/Manager; staff department-scoped) |
+| `PATCH` | `/complaints/{complaint_id}/assign` | Manually reassign department or priority (Manager only) |
+| `DELETE` | `/complaints/{complaint_id}` | Delete resolved/closed complaint (Manager only) |
 | `GET` | `/departments` | List configured hotel departments |
-| `GET` | `/dna/patterns` | Detect Complaint DNA clusters & patterns |
-| `GET` | `/dna/similar/{complaint_id}` | Find semantically similar complaints |
-| `GET` | `/root-cause/analyze` | Generate evidence-backed root-cause hypotheses |
+| `GET` | `/dna/patterns` | Detect Complaint DNA clusters & patterns (Manager only) |
+| `GET` | `/dna/similar/{complaint_id}` | Find semantically similar complaints (staff department-scoped) |
+| `GET` | `/root-cause/analyze` | Generate organization-wide root-cause hypotheses (Manager only) |
 | `POST` | `/recovery/simulate` | Simulate & score service recovery options |
 | `POST` | `/recovery/approve` | Approve a recovery option (management gate) |
+| `POST` | `/recovery/reject` | Reject a pending recovery option (Manager only) |
 | `GET` | `/recovery/actions` | List simulated/approved recovery actions |
 | `GET` | `/dashboard/summary` | Executive KPIs, counts, top patterns, recovery stats |
 | `GET` | `/dashboard/department-performance` | Department resolution & SLA statistics |

@@ -20,7 +20,7 @@ router = APIRouter(tags=["Root-Cause Intelligence"])
 def analyze_root_causes(
     include_sample: bool = Query(default=True),
     use_ai_refinement: bool = Query(default=True),
-    _staff: UserPublic = Depends(require_roles("staff", "manager")),
+    _manager: UserPublic = Depends(require_roles("manager")),
 ):
     """Analyze repeated complaints, clusters, floor/dept hotspots, and recurrence to form hypotheses."""
     try:

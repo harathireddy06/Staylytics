@@ -66,9 +66,9 @@ export default function RegisterPage() {
   return (
     <div className="page-center">
       <div className="card auth-card">
-        <div className="brand-badge">HOT-04 · StayLytics</div>
-        <h1>Create Account</h1>
-        <p className="muted">Register as a hotel guest or use an invite code for staff access.</p>
+        <div className="brand-badge">StayLytics · Guest experience</div>
+        <h1>Create your account</h1>
+        <p className="muted">Guests can sign up directly. Staff and managers need an invite code.</p>
 
         {error && <div className="alert-error">{error}</div>}
 
@@ -123,6 +123,7 @@ export default function RegisterPage() {
                   value={form.department}
                   onChange={(e) => updateField("department", e.target.value)}
                   placeholder="e.g. Maintenance Department"
+                  required={form.role === "staff"}
                 />
               </label>
               <label>

@@ -10,6 +10,7 @@ from app.ai.complaint_clustering import analyze_complaint_dna
 from app.ai.complaint_embeddings import find_similar_complaints
 from app.schemas import UserPublic
 from app.services.auth_service import require_roles
+from app.services.complaint_service import complaint_matches_department
 from app.storage.storage_service import StorageError, get_storage_service
 
 router = APIRouter(prefix="/dna", tags=["Complaint DNA"])
@@ -21,7 +22,7 @@ def get_complaint_dna_patterns(
     eps: Optional[float] = Query(default=None, ge=0.05, le=1.5),
     min_samples: Optional[int] = Query(default=None, ge=2, le=10),
     include_sample: bool = Query(default=True),
-    _staff: UserPublic = Depends(require_roles("staff", "manager")),
+    _manager: UserPublic = Depends(require_roles("manager")),
 ):
     """Cluster complaints semantically using Sentence Transformers + DBSCAN and return DNA profiles."""
     try:
@@ -46,7 +47,7 @@ def get_similar_complaints(
     complaint_id: str,
     threshold: Optional[float] = Query(default=None, ge=0.1, le=1.0),
     top_k: int = Query(default=5, ge=1, le=20),
-    _staff: UserPublic = Depends(require_roles("staff", "manager")),
+    current_user: UserPublic = Depends(require_roles("staff", "manager")),
 ):
     """Find complaints with similar meaning to the target complaint via cosine similarity."""
     try:
@@ -58,6 +59,17 @@ def get_similar_complaints(
                 detail=f"Complaint '{complaint_id}' was not found.",
             )
         all_complaints = store.get_all_records("complaints.json")
+        if current_user.role == "staff":
+            if not complaint_matches_department(target, current_user.department):
+                raise HTTPException(
+                    status_code=status.HTTP_403_FORBIDDEN,
+                    detail="You do not have permission to access this complaint.",
+                )
+            all_complaints = [
+                complaint
+                for complaint in all_complaints
+                if complaint_matches_department(complaint, current_user.department)
+            ]
         similar = find_similar_complaints(
             target_complaint_id=complaint_id,
             complaints=all_complaints,

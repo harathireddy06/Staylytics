@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any, Dict, List, Literal, Optional
 
-from pydantic import BaseModel, EmailStr, Field, field_validator
+from pydantic import BaseModel, EmailStr, Field, field_validator, model_validator
 
 from app.utils.helpers import sanitize_image_path
 
@@ -183,6 +183,49 @@ class StatusUpdateRequest(BaseModel):
     notes: Optional[str] = Field(default=None, max_length=500)
 
 
+class ComplaintEvidence(BaseModel):
+    """A verifiable statement linked to a complaint record."""
+
+    complaint_id: str
+    evidence: str = Field(..., min_length=5, max_length=500)
+
+
+class ComplaintRootCauseAnalysis(BaseModel):
+    """Complaint-specific, evidence-backed root-cause response."""
+
+    complaint_id: str
+    root_cause_hypothesis: str = Field(..., min_length=10, max_length=1200)
+    evidence_summary: str = Field(..., min_length=10, max_length=1200)
+    supporting_evidence: List[ComplaintEvidence] = Field(..., min_length=1, max_length=8)
+    related_complaint_ids: List[str] = Field(default_factory=list, max_length=5)
+    confidence: Literal["Low", "Medium", "High"]
+    investigation_steps: List[str] = Field(..., min_length=1, max_length=6)
+    analysis_provider: Literal["gemini", "openai"]
+    generated_at: str
+
+
+class ComplaintRecommendation(BaseModel):
+    """One actionable recommendation tied to the complaint and its evidence."""
+
+    title: str = Field(..., min_length=4, max_length=120)
+    action_description: str = Field(..., min_length=10, max_length=1000)
+    action_type: str = Field(..., min_length=2, max_length=80)
+    priority: Literal["Low", "Medium", "High"]
+    expected_benefit: str = Field(..., min_length=10, max_length=500)
+    supporting_complaint_ids: List[str] = Field(..., min_length=1, max_length=5)
+    estimated_resolution_hours: Optional[int] = Field(default=None, ge=1, le=720)
+    requires_manager_approval: bool
+
+
+class ComplaintRecommendationSet(BaseModel):
+    """Validated list of complaint-specific AI recommendations."""
+
+    complaint_id: str
+    recommendations: List[ComplaintRecommendation] = Field(..., min_length=2, max_length=5)
+    analysis_provider: Literal["gemini", "openai"]
+    generated_at: str
+
+
 class AssignmentOverrideRequest(BaseModel):
     """Optional manual reassignment payload."""
 
@@ -220,6 +263,13 @@ class RecoveryApproveRequest(BaseModel):
     approval_notes: Optional[str] = Field(default=None, max_length=500)
 
 
+class RecoveryRejectRequest(BaseModel):
+    """Request payload for rejecting a simulated recovery plan."""
+
+    recovery_id: str
+    rejection_notes: Optional[str] = Field(default=None, max_length=500)
+
+
 class FeedbackCreate(BaseModel):
     """Post-resolution guest feedback payload."""
 
@@ -247,6 +297,20 @@ class UserRegisterRequest(BaseModel):
     room_number: Optional[str] = Field(default=None, max_length=30)
     department: Optional[str] = Field(default=None, max_length=100)
     invite_code: Optional[str] = Field(default=None, max_length=100)
+
+    @field_validator("department")
+    @classmethod
+    def clean_department(cls, value: Optional[str]) -> Optional[str]:
+        if value is None:
+            return None
+        cleaned = value.strip()
+        return cleaned or None
+
+    @model_validator(mode="after")
+    def require_staff_department(self) -> "UserRegisterRequest":
+        if self.role == "staff" and not self.department:
+            raise ValueError("Staff accounts require a department.")
+        return self
 
     @field_validator("full_name")
     @classmethod

@@ -26,7 +26,7 @@ def _filter_complaints(records: List[Dict[str, Any]], include_sample: bool) -> L
 @router.get("/summary", summary="Get executive dashboard KPIs and pattern summary (Staff/Manager)")
 def get_dashboard_summary(
     include_sample: bool = Query(default=True),
-    _staff: UserPublic = Depends(require_roles("staff", "manager")),
+    _manager: UserPublic = Depends(require_roles("manager")),
 ):
     """Return complaint KPIs, department/category breakdowns, recurring patterns, and recovery stats."""
     try:
@@ -141,7 +141,7 @@ def get_dashboard_summary(
 )
 def get_department_performance(
     include_sample: bool = Query(default=True),
-    _staff: UserPublic = Depends(require_roles("staff", "manager")),
+    _manager: UserPublic = Depends(require_roles("manager")),
 ):
     """Return resolution rate, SLA adherence, and volume metrics per department."""
     try:
@@ -208,7 +208,7 @@ def get_department_performance(
 def get_complaint_trends(
     granularity: Literal["day", "week", "month"] = Query(default="day"),
     include_sample: bool = Query(default=True),
-    _staff: UserPublic = Depends(require_roles("staff", "manager")),
+    _manager: UserPublic = Depends(require_roles("manager")),
 ):
     """Aggregate complaint volume, resolution counts, and urgent cases by day, week, or month."""
     try:
