@@ -1,0 +1,41 @@
+[
+  {
+    "user_id": "USR-DEMO-GUEST",
+    "full_name": "Aarav Mehta (Demo Guest)",
+    "email": "guest@staylytics.demo",
+    "password_hash": "$2b$12$wLy.wMq4TvkfRu0tU2k47ex9FJ4qUfqDA/8W2Fm1rDnLRlH0Ip04W",
+    "role": "guest",
+    "room_number": "305",
+    "department": null,
+    "is_active": true,
+    "is_demo_user": true,
+    "created_at": "2026-12-02T06:29:41.014583Z",
+    "updated_at": "2026-12-02T06:29:41.014583Z"
+  },
+  {
+    "user_id": "USR-DEMO-STAFF",
+    "full_name": "Engineering Lead (Demo Staff)",
+    "email": "staff@staylytics.demo",
+    "password_hash": "$2b$12$vYHtdeK7ktWWo6iks.G.4eDfBTBL7S6yZAU7gTQpRHoev3e.yj.wO",
+    "role": "staff",
+    "room_number": null,
+    "department": "Maintenance Department",
+    "is_active": true,
+    "is_demo_user": true,
+    "created_at": "2026-12-02T06:29:41.014583Z",
+    "updated_at": "2026-12-02T06:29:41.014583Z"
+  },
+  {
+    "user_id": "USR-DEMO-MGR",
+    "full_name": "General Manager (Demo Admin)",
+    "email": "manager@staylytics.demo",
+    "password_hash": "$2b$12$BBgHsvcxjezGPboyh9B3kertCnS.wmmG4IfOCiome/iHo2MRSfrTu",
+    "role": "manager",
+    "room_number": null,
+    "department": "Executive Management",
+    "is_active": true,
+    "is_demo_user": true,
+    "created_at": "2026-12-02T06:29:41.014583Z",
+    "updated_at": "2026-12-02T06:29:41.014583Z"
+  }
+]

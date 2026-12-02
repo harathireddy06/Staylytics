@@ -1,0 +1,74 @@
+[
+  {
+    "department_id": "DEPT-MAINT",
+    "department_name": "Maintenance Department",
+    "categories": ["Maintenance"],
+    "default_sla_hours": 4,
+    "urgent_sla_hours": 1,
+    "manager_role": "Chief Engineer",
+    "notification_channel": "engineering-ops"
+  },
+  {
+    "department_id": "DEPT-HK",
+    "department_name": "Housekeeping Department",
+    "categories": ["Housekeeping"],
+    "default_sla_hours": 3,
+    "urgent_sla_hours": 1,
+    "manager_role": "Executive Housekeeper",
+    "notification_channel": "housekeeping-ops"
+  },
+  {
+    "department_id": "DEPT-FNB",
+    "department_name": "Food and Beverage Department",
+    "categories": ["Food and Beverage"],
+    "default_sla_hours": 2,
+    "urgent_sla_hours": 1,
+    "manager_role": "F&B Manager",
+    "notification_channel": "fnb-kitchen-ops"
+  },
+  {
+    "department_id": "DEPT-FO",
+    "department_name": "Front Office Department",
+    "categories": ["Front Office"],
+    "default_sla_hours": 2,
+    "urgent_sla_hours": 1,
+    "manager_role": "Front Office Manager",
+    "notification_channel": "front-desk-ops"
+  },
+  {
+    "department_id": "DEPT-HR-FO",
+    "department_name": "Front Office / HR",
+    "categories": ["Staff Behavior"],
+    "default_sla_hours": 4,
+    "urgent_sla_hours": 1,
+    "manager_role": "Guest Relations & HR Lead",
+    "notification_channel": "hr-guest-relations"
+  },
+  {
+    "department_id": "DEPT-RS",
+    "department_name": "Room Service Department",
+    "categories": ["Room Service"],
+    "default_sla_hours": 1,
+    "urgent_sla_hours": 1,
+    "manager_role": "In-Room Dining Supervisor",
+    "notification_channel": "room-service-ops"
+  },
+  {
+    "department_id": "DEPT-SEC",
+    "department_name": "Security Department",
+    "categories": ["Security"],
+    "default_sla_hours": 1,
+    "urgent_sla_hours": 1,
+    "manager_role": "Head of Security",
+    "notification_channel": "security-dispatch"
+  },
+  {
+    "department_id": "DEPT-GR",
+    "department_name": "Guest Relations Department",
+    "categories": ["Other"],
+    "default_sla_hours": 4,
+    "urgent_sla_hours": 2,
+    "manager_role": "Duty Manager",
+    "notification_channel": "duty-manager-ops"
+  }
+]

@@ -1,0 +1,1618 @@
+[
+  {
+    "complaint_id": "CMP-SAMPLE-001",
+    "guest_name": "Aarav Mehta",
+    "guest_display_name": "A**** M****",
+    "room_number": "301",
+    "floor": "Floor 3",
+    "description": "The AC is not cooling at all even after setting it to 18 degrees. Room feels hot and stuffy.",
+    "image_path": null,
+    "category": "Maintenance",
+    "subcategory": "HVAC / Air Conditioning",
+    "department": "Maintenance Department",
+    "department_id": "DEPT-MAINT",
+    "urgency": "High",
+    "sentiment": "Frustrated",
+    "summary": "AC not cooling in Room 301 despite lowest thermostat setting.",
+    "status": "Resolved",
+    "priority": "High",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-MAINT",
+      "department_name": "Maintenance Department",
+      "priority": "High",
+      "sla_hours": 1,
+      "assigned_at": "2026-11-18T14:15:00Z",
+      "assignment_reason": "Auto-assigned Maintenance category to Maintenance Department",
+      "escalation_required": true
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-11-18T14:10:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-11-18T14:15:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Assigned to Maintenance Department"
+      },
+      {
+        "status": "In Progress",
+        "timestamp": "2026-11-18T14:35:00Z",
+        "updated_by": "Technician",
+        "notes": "Inspecting AC unit filter"
+      },
+      {
+        "status": "Resolved",
+        "timestamp": "2026-11-18T16:10:00Z",
+        "updated_by": "Chief Engineer",
+        "notes": "Reset breaker and cleaned filter"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-11-18T14:10:00Z",
+    "updated_at": "2026-11-18T16:10:00Z",
+    "resolved_at": "2026-11-18T16:10:00Z"
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-002",
+    "guest_name": "Priya Nair",
+    "guest_display_name": "P**** N***",
+    "room_number": "304",
+    "floor": "Floor 3",
+    "description": "Air conditioner is blowing warm air instead of cold air. Cannot sleep comfortably.",
+    "image_path": null,
+    "category": "Maintenance",
+    "subcategory": "HVAC / Air Conditioning",
+    "department": "Maintenance Department",
+    "department_id": "DEPT-MAINT",
+    "urgency": "High",
+    "sentiment": "Frustrated",
+    "summary": "Air conditioner blowing warm air in Room 304.",
+    "status": "In Progress",
+    "priority": "High",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-MAINT",
+      "department_name": "Maintenance Department",
+      "priority": "High",
+      "sla_hours": 1,
+      "assigned_at": "2026-11-24T22:05:00Z",
+      "assignment_reason": "Auto-assigned Maintenance category to Maintenance Department",
+      "escalation_required": true
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-11-24T22:00:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-11-24T22:05:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Assigned to Maintenance Department"
+      },
+      {
+        "status": "In Progress",
+        "timestamp": "2026-11-24T22:30:00Z",
+        "updated_by": "Night Engineer",
+        "notes": "Checking chiller valve pressure"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-11-24T22:00:00Z",
+    "updated_at": "2026-11-24T22:30:00Z",
+    "resolved_at": null
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-003",
+    "guest_name": "Daniel Brooks",
+    "guest_display_name": "D**** B****",
+    "room_number": "308",
+    "floor": "Floor 3",
+    "description": "Room temperature is way too high and the AC thermostat seems unresponsive.",
+    "image_path": null,
+    "category": "Maintenance",
+    "subcategory": "HVAC / Air Conditioning",
+    "department": "Maintenance Department",
+    "department_id": "DEPT-MAINT",
+    "urgency": "High",
+    "sentiment": "Negative",
+    "summary": "Unresponsive AC thermostat causing high room temperature in Room 308.",
+    "status": "Assigned",
+    "priority": "High",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-MAINT",
+      "department_name": "Maintenance Department",
+      "priority": "High",
+      "sla_hours": 1,
+      "assigned_at": "2026-11-28T15:22:00Z",
+      "assignment_reason": "Auto-assigned Maintenance category to Maintenance Department",
+      "escalation_required": true
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-11-28T15:20:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-11-28T15:22:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Assigned to Maintenance Department"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-11-28T15:20:00Z",
+    "updated_at": "2026-11-28T15:22:00Z",
+    "resolved_at": null
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-004",
+    "guest_name": "Sneha Kapoor",
+    "guest_display_name": "S**** K****",
+    "room_number": "312",
+    "floor": "Floor 3",
+    "description": "Air conditioning unit stopped working completely this afternoon and makes a rattling sound.",
+    "image_path": null,
+    "category": "Maintenance",
+    "subcategory": "HVAC / Air Conditioning",
+    "department": "Maintenance Department",
+    "department_id": "DEPT-MAINT",
+    "urgency": "Critical",
+    "sentiment": "Frustrated",
+    "summary": "AC unit failed and rattling loudly in Room 312.",
+    "status": "Assigned",
+    "priority": "Immediate",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-MAINT",
+      "department_name": "Maintenance Department",
+      "priority": "Immediate",
+      "sla_hours": 1,
+      "assigned_at": "2026-11-30T13:02:00Z",
+      "assignment_reason": "Auto-assigned Maintenance category to Maintenance Department",
+      "escalation_required": true
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-11-30T13:00:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-11-30T13:02:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Escalated to Maintenance Department"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-11-30T13:00:00Z",
+    "updated_at": "2026-11-30T13:02:00Z",
+    "resolved_at": null
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-005",
+    "guest_name": "Rohan Verma",
+    "guest_display_name": "R**** V****",
+    "room_number": "315",
+    "floor": "Floor 3",
+    "description": "The cooling in our room is barely noticeable; the HVAC vent feels warm.",
+    "image_path": null,
+    "category": "Maintenance",
+    "subcategory": "HVAC / Air Conditioning",
+    "department": "Maintenance Department",
+    "department_id": "DEPT-MAINT",
+    "urgency": "High",
+    "sentiment": "Negative",
+    "summary": "Minimal cooling and warm air from HVAC vent in Room 315.",
+    "status": "Submitted",
+    "priority": "High",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-MAINT",
+      "department_name": "Maintenance Department",
+      "priority": "High",
+      "sla_hours": 1,
+      "assigned_at": "2026-12-01T11:10:00Z",
+      "assignment_reason": "Auto-assigned Maintenance category to Maintenance Department",
+      "escalation_required": true
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-12-01T11:10:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-12-01T11:10:00Z",
+    "updated_at": "2026-12-01T11:10:00Z",
+    "resolved_at": null
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-006",
+    "guest_name": "Elena Rostova",
+    "guest_display_name": "E**** R****",
+    "room_number": "202",
+    "floor": "Floor 2",
+    "description": "Bed sheets had visible stains and there was hair on the pillows when we checked in.",
+    "image_path": null,
+    "category": "Housekeeping",
+    "subcategory": "Linen & Bed Cleanliness",
+    "department": "Housekeeping Department",
+    "department_id": "DEPT-HK",
+    "urgency": "High",
+    "sentiment": "Frustrated",
+    "summary": "Stained bed sheets and hair on pillows upon check-in in Room 202.",
+    "status": "Resolved",
+    "priority": "High",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-HK",
+      "department_name": "Housekeeping Department",
+      "priority": "High",
+      "sla_hours": 1,
+      "assigned_at": "2026-11-12T16:05:00Z",
+      "assignment_reason": "Auto-assigned Housekeeping category to Housekeeping Department",
+      "escalation_required": true
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-11-12T16:00:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-11-12T16:05:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Assigned to Housekeeping"
+      },
+      {
+        "status": "In Progress",
+        "timestamp": "2026-11-12T16:15:00Z",
+        "updated_by": "Housekeeping Supervisor",
+        "notes": "Replacing all bedding"
+      },
+      {
+        "status": "Resolved",
+        "timestamp": "2026-11-12T16:45:00Z",
+        "updated_by": "Housekeeping Supervisor",
+        "notes": "Fresh linen set installed"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-11-12T16:00:00Z",
+    "updated_at": "2026-11-12T16:45:00Z",
+    "resolved_at": "2026-11-12T16:45:00Z"
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-007",
+    "guest_name": "Vikram Singh",
+    "guest_display_name": "V**** S****",
+    "room_number": "205",
+    "floor": "Floor 2",
+    "description": "Bathroom floor was dusty and the sink had soap residue left behind from previous guests.",
+    "image_path": null,
+    "category": "Housekeeping",
+    "subcategory": "Bathroom & Surface Cleanliness",
+    "department": "Housekeeping Department",
+    "department_id": "DEPT-HK",
+    "urgency": "Medium",
+    "sentiment": "Negative",
+    "summary": "Dusty bathroom floor and uncleaned sink in Room 205.",
+    "status": "Closed",
+    "priority": "Elevated",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-HK",
+      "department_name": "Housekeeping Department",
+      "priority": "Elevated",
+      "sla_hours": 3,
+      "assigned_at": "2026-11-19T11:02:00Z",
+      "assignment_reason": "Auto-assigned Housekeeping category to Housekeeping Department",
+      "escalation_required": false
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-11-19T11:00:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-11-19T11:02:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Assigned to Housekeeping"
+      },
+      {
+        "status": "Resolved",
+        "timestamp": "2026-11-19T12:20:00Z",
+        "updated_by": "Room Attendant",
+        "notes": "Deep cleaned bathroom"
+      },
+      {
+        "status": "Closed",
+        "timestamp": "2026-11-19T15:00:00Z",
+        "updated_by": "Duty Manager",
+        "notes": "Guest confirmed satisfaction"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-11-19T11:00:00Z",
+    "updated_at": "2026-11-19T15:00:00Z",
+    "resolved_at": "2026-11-19T12:20:00Z"
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-008",
+    "guest_name": "Maya Lin",
+    "guest_display_name": "M**** L**",
+    "room_number": "209",
+    "floor": "Floor 2",
+    "description": "Housekeeping skipped our room cleaning today and towels were not replaced.",
+    "image_path": null,
+    "category": "Housekeeping",
+    "subcategory": "Missed Room Cleaning",
+    "department": "Housekeeping Department",
+    "department_id": "DEPT-HK",
+    "urgency": "Medium",
+    "sentiment": "Negative",
+    "summary": "Missed daily housekeeping service and towel replacement in Room 209.",
+    "status": "Resolved",
+    "priority": "Elevated",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-HK",
+      "department_name": "Housekeeping Department",
+      "priority": "Elevated",
+      "sla_hours": 3,
+      "assigned_at": "2026-11-23T18:10:00Z",
+      "assignment_reason": "Auto-assigned Housekeeping category to Housekeeping Department",
+      "escalation_required": false
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-11-23T18:05:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-11-23T18:10:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Assigned to Housekeeping"
+      },
+      {
+        "status": "Resolved",
+        "timestamp": "2026-11-23T19:00:00Z",
+        "updated_by": "Evening Housekeeping",
+        "notes": "Room serviced and fresh towels delivered"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-11-23T18:05:00Z",
+    "updated_at": "2026-11-23T19:00:00Z",
+    "resolved_at": "2026-11-23T19:00:00Z"
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-009",
+    "guest_name": "Lucas Fernandez",
+    "guest_display_name": "L**** F****",
+    "room_number": "214",
+    "floor": "Floor 2",
+    "description": "The carpet smells musty and the pillowcases look unclean with faint stains.",
+    "image_path": null,
+    "category": "Housekeeping",
+    "subcategory": "Linen & Room Hygiene",
+    "department": "Housekeeping Department",
+    "department_id": "DEPT-HK",
+    "urgency": "High",
+    "sentiment": "Frustrated",
+    "summary": "Musty carpet odor and stained pillowcases in Room 214.",
+    "status": "In Progress",
+    "priority": "High",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-HK",
+      "department_name": "Housekeeping Department",
+      "priority": "High",
+      "sla_hours": 1,
+      "assigned_at": "2026-11-29T17:12:00Z",
+      "assignment_reason": "Auto-assigned Housekeeping category to Housekeeping Department",
+      "escalation_required": true
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-11-29T17:10:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-11-29T17:12:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Assigned to Housekeeping"
+      },
+      {
+        "status": "In Progress",
+        "timestamp": "2026-11-29T17:40:00Z",
+        "updated_by": "Executive Housekeeper",
+        "notes": "Replacing linens and deodorizing carpet"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-11-29T17:10:00Z",
+    "updated_at": "2026-11-29T17:40:00Z",
+    "resolved_at": null
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-010",
+    "guest_name": "Ananya Joshi",
+    "guest_display_name": "A**** J****",
+    "room_number": "502",
+    "floor": "Floor 5",
+    "description": "Trash bin was not emptied and there was heavy dust on the bedside lamp and desk.",
+    "image_path": null,
+    "category": "Housekeeping",
+    "subcategory": "Surface Dusting & Waste Removal",
+    "department": "Housekeeping Department",
+    "department_id": "DEPT-HK",
+    "urgency": "Medium",
+    "sentiment": "Negative",
+    "summary": "Unemptied trash bin and dusty surfaces in Room 502.",
+    "status": "Assigned",
+    "priority": "Elevated",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-HK",
+      "department_name": "Housekeeping Department",
+      "priority": "Elevated",
+      "sla_hours": 3,
+      "assigned_at": "2026-12-01T09:35:00Z",
+      "assignment_reason": "Auto-assigned Housekeeping category to Housekeeping Department",
+      "escalation_required": false
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-12-01T09:30:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-12-01T09:35:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Assigned to Housekeeping"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-12-01T09:30:00Z",
+    "updated_at": "2026-12-01T09:35:00Z",
+    "resolved_at": null
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-011",
+    "guest_name": "Kabir Malhotra",
+    "guest_display_name": "K**** M****",
+    "room_number": "104",
+    "floor": "Floor 1",
+    "description": "Breakfast buffet eggs and pancakes were served cold and the coffee tasted burnt.",
+    "image_path": null,
+    "category": "Food and Beverage",
+    "subcategory": "Food Temperature & Quality",
+    "department": "Food and Beverage Department",
+    "department_id": "DEPT-FNB",
+    "urgency": "Medium",
+    "sentiment": "Negative",
+    "summary": "Cold breakfast buffet items and burnt coffee.",
+    "status": "Resolved",
+    "priority": "Elevated",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-FNB",
+      "department_name": "Food and Beverage Department",
+      "priority": "Elevated",
+      "sla_hours": 2,
+      "assigned_at": "2026-11-15T09:20:00Z",
+      "assignment_reason": "Auto-assigned Food and Beverage category to Food and Beverage Department",
+      "escalation_required": false
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-11-15T09:15:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-11-15T09:20:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Assigned to F&B"
+      },
+      {
+        "status": "Resolved",
+        "timestamp": "2026-11-15T10:30:00Z",
+        "updated_by": "F&B Manager",
+        "notes": "Replaced chafing dish burners and brewed fresh coffee"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-11-15T09:15:00Z",
+    "updated_at": "2026-11-15T10:30:00Z",
+    "resolved_at": "2026-11-15T10:30:00Z"
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-012",
+    "guest_name": "Sophia Chen",
+    "guest_display_name": "S**** C***",
+    "room_number": "402",
+    "floor": "Floor 4",
+    "description": "Dinner pasta from the restaurant was lukewarm and overly salty, almost inedible.",
+    "image_path": null,
+    "category": "Food and Beverage",
+    "subcategory": "Food Temperature & Taste",
+    "department": "Food and Beverage Department",
+    "department_id": "DEPT-FNB",
+    "urgency": "Medium",
+    "sentiment": "Frustrated",
+    "summary": "Lukewarm and overly salty pasta served at restaurant.",
+    "status": "Closed",
+    "priority": "Elevated",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-FNB",
+      "department_name": "Food and Beverage Department",
+      "priority": "Elevated",
+      "sla_hours": 2,
+      "assigned_at": "2026-11-20T21:05:00Z",
+      "assignment_reason": "Auto-assigned Food and Beverage category to Food and Beverage Department",
+      "escalation_required": false
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-11-20T21:00:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-11-20T21:05:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Assigned to F&B"
+      },
+      {
+        "status": "Resolved",
+        "timestamp": "2026-11-20T21:45:00Z",
+        "updated_by": "Sous Chef",
+        "notes": "Prepared fresh replacement dish"
+      },
+      {
+        "status": "Closed",
+        "timestamp": "2026-11-21T08:00:00Z",
+        "updated_by": "F&B Manager",
+        "notes": "Follow-up apology sent"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-11-20T21:00:00Z",
+    "updated_at": "2026-11-21T08:00:00Z",
+    "resolved_at": "2026-11-20T21:45:00Z"
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-013",
+    "guest_name": "Oliver Grant",
+    "guest_display_name": "O**** G****",
+    "room_number": "601",
+    "floor": "Floor 6",
+    "description": "Ordered vegetarian meal at breakfast but found meat pieces mixed into the dish.",
+    "image_path": null,
+    "category": "Food and Beverage",
+    "subcategory": "Dietary / Wrong Order Accuracy",
+    "department": "Food and Beverage Department",
+    "department_id": "DEPT-FNB",
+    "urgency": "Critical",
+    "sentiment": "Frustrated",
+    "summary": "Dietary violation: meat found in vegetarian breakfast order.",
+    "status": "Resolved",
+    "priority": "Immediate",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-FNB",
+      "department_name": "Food and Beverage Department",
+      "priority": "Immediate",
+      "sla_hours": 1,
+      "assigned_at": "2026-11-25T08:42:00Z",
+      "assignment_reason": "Auto-assigned Food and Beverage category to Food and Beverage Department",
+      "escalation_required": true
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-11-25T08:40:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-11-25T08:42:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Urgent dietary escalation"
+      },
+      {
+        "status": "Resolved",
+        "timestamp": "2026-11-25T09:15:00Z",
+        "updated_by": "Executive Chef",
+        "notes": "Apologized personally and served freshly prepared veg meal"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-11-25T08:40:00Z",
+    "updated_at": "2026-11-25T09:15:00Z",
+    "resolved_at": "2026-11-25T09:15:00Z"
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-014",
+    "guest_name": "Neha Kulkarni",
+    "guest_display_name": "N**** K****",
+    "room_number": "507",
+    "floor": "Floor 5",
+    "description": "Buffet fruit platter tasted stale and the hot dishes were cold by 9 AM.",
+    "image_path": null,
+    "category": "Food and Beverage",
+    "subcategory": "Food Freshness & Temperature",
+    "department": "Food and Beverage Department",
+    "department_id": "DEPT-FNB",
+    "urgency": "Medium",
+    "sentiment": "Negative",
+    "summary": "Stale fruit platter and cold hot dishes at morning buffet.",
+    "status": "Assigned",
+    "priority": "Elevated",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-FNB",
+      "department_name": "Food and Beverage Department",
+      "priority": "Elevated",
+      "sla_hours": 2,
+      "assigned_at": "2026-11-30T09:20:00Z",
+      "assignment_reason": "Auto-assigned Food and Beverage category to Food and Beverage Department",
+      "escalation_required": false
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-11-30T09:18:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-11-30T09:20:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Assigned to F&B"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-11-30T09:18:00Z",
+    "updated_at": "2026-11-30T09:20:00Z",
+    "resolved_at": null
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-015",
+    "guest_name": "Ethan Parker",
+    "guest_display_name": "E**** P****",
+    "room_number": "306",
+    "floor": "Floor 3",
+    "description": "Room service order took over 65 minutes to arrive and the soup was completely cold.",
+    "image_path": null,
+    "category": "Room Service",
+    "subcategory": "Delivery Delay & Cold Food",
+    "department": "Room Service Department",
+    "department_id": "DEPT-RS",
+    "urgency": "High",
+    "sentiment": "Frustrated",
+    "summary": "65-minute room service delay resulting in cold soup in Room 306.",
+    "status": "Resolved",
+    "priority": "High",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-RS",
+      "department_name": "Room Service Department",
+      "priority": "High",
+      "sla_hours": 1,
+      "assigned_at": "2026-11-16T21:35:00Z",
+      "assignment_reason": "Auto-assigned Room Service category to Room Service Department",
+      "escalation_required": true
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-11-16T21:30:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-11-16T21:35:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Assigned to Room Service"
+      },
+      {
+        "status": "Resolved",
+        "timestamp": "2026-11-16T22:15:00Z",
+        "updated_by": "Room Service Supervisor",
+        "notes": "Re-delivered hot soup and waived tray fee"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-11-16T21:30:00Z",
+    "updated_at": "2026-11-16T22:15:00Z",
+    "resolved_at": "2026-11-16T22:15:00Z"
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-016",
+    "guest_name": "Fatima Zahra",
+    "guest_display_name": "F**** Z****",
+    "room_number": "410",
+    "floor": "Floor 4",
+    "description": "Waited 55 minutes for room service dinner delivery and they forgot the cutlery and water.",
+    "image_path": null,
+    "category": "Room Service",
+    "subcategory": "Delivery Delay & Missing Items",
+    "department": "Room Service Department",
+    "department_id": "DEPT-RS",
+    "urgency": "High",
+    "sentiment": "Frustrated",
+    "summary": "55-minute room service delay with missing cutlery and water in Room 410.",
+    "status": "Resolved",
+    "priority": "High",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-RS",
+      "department_name": "Room Service Department",
+      "priority": "High",
+      "sla_hours": 1,
+      "assigned_at": "2026-11-22T20:48:00Z",
+      "assignment_reason": "Auto-assigned Room Service category to Room Service Department",
+      "escalation_required": true
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-11-22T20:45:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-11-22T20:48:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Assigned to Room Service"
+      },
+      {
+        "status": "Resolved",
+        "timestamp": "2026-11-22T21:20:00Z",
+        "updated_by": "In-Room Dining Supervisor",
+        "notes": "Delivered cutlery, water, and dessert"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-11-22T20:45:00Z",
+    "updated_at": "2026-11-22T21:20:00Z",
+    "resolved_at": "2026-11-22T21:20:00Z"
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-017",
+    "guest_name": "Arjun Reddy",
+    "guest_display_name": "A**** R****",
+    "room_number": "511",
+    "floor": "Floor 5",
+    "description": "In-room dining order delayed by nearly an hour; nobody answered the extension when I called to check.",
+    "image_path": null,
+    "category": "Room Service",
+    "subcategory": "Delivery Delay & Unresponsive Phone",
+    "department": "Room Service Department",
+    "department_id": "DEPT-RS",
+    "urgency": "High",
+    "sentiment": "Frustrated",
+    "summary": "Hour-long room service delay with unanswered phone calls in Room 511.",
+    "status": "In Progress",
+    "priority": "High",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-RS",
+      "department_name": "Room Service Department",
+      "priority": "High",
+      "sla_hours": 1,
+      "assigned_at": "2026-11-29T21:17:00Z",
+      "assignment_reason": "Auto-assigned Room Service category to Room Service Department",
+      "escalation_required": true
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-11-29T21:15:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-11-29T21:17:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Assigned to Room Service"
+      },
+      {
+        "status": "In Progress",
+        "timestamp": "2026-11-29T21:30:00Z",
+        "updated_by": "Duty Supervisor",
+        "notes": "Dispatching runner immediately"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-11-29T21:15:00Z",
+    "updated_at": "2026-11-29T21:30:00Z",
+    "resolved_at": null
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-018",
+    "guest_name": "Clara Novak",
+    "guest_display_name": "C**** N****",
+    "room_number": "218",
+    "floor": "Floor 2",
+    "description": "Ordered room service coffee and sandwiches at 8 AM; arrived 50 minutes late and cold.",
+    "image_path": null,
+    "category": "Room Service",
+    "subcategory": "Delivery Delay & Cold Food",
+    "department": "Room Service Department",
+    "department_id": "DEPT-RS",
+    "urgency": "Medium",
+    "sentiment": "Negative",
+    "summary": "Room service breakfast arrived 50 minutes late and cold in Room 218.",
+    "status": "Assigned",
+    "priority": "Elevated",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-RS",
+      "department_name": "Room Service Department",
+      "priority": "Elevated",
+      "sla_hours": 1,
+      "assigned_at": "2026-12-01T08:55:00Z",
+      "assignment_reason": "Auto-assigned Room Service category to Room Service Department",
+      "escalation_required": false
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-12-01T08:52:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-12-01T08:55:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Assigned to Room Service"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-12-01T08:52:00Z",
+    "updated_at": "2026-12-01T08:55:00Z",
+    "resolved_at": null
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-019",
+    "guest_name": "Marcus Vance",
+    "guest_display_name": "M**** V****",
+    "room_number": "102",
+    "floor": "Floor 1",
+    "description": "The receptionist at the front desk was dismissive and spoke rudely when I asked about late checkout.",
+    "image_path": null,
+    "category": "Staff Behavior",
+    "subcategory": "Rude Front Desk Conduct",
+    "department": "Front Office / HR",
+    "department_id": "DEPT-HR-FO",
+    "urgency": "High",
+    "sentiment": "Frustrated",
+    "summary": "Guest reported dismissive and rude behavior from front desk receptionist.",
+    "status": "Resolved",
+    "priority": "High",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-HR-FO",
+      "department_name": "Front Office / HR",
+      "priority": "High",
+      "sla_hours": 1,
+      "assigned_at": "2026-11-14T12:15:00Z",
+      "assignment_reason": "Auto-assigned Staff Behavior category to Front Office / HR",
+      "escalation_required": true
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-11-14T12:10:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-11-14T12:15:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Assigned to Front Office / HR"
+      },
+      {
+        "status": "Resolved",
+        "timestamp": "2026-11-14T14:30:00Z",
+        "updated_by": "Front Office Manager",
+        "notes": "Manager apologized and granted complimentary 2 PM checkout"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-11-14T12:10:00Z",
+    "updated_at": "2026-11-14T14:30:00Z",
+    "resolved_at": "2026-11-14T14:30:00Z"
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-020",
+    "guest_name": "Isabella Rossi",
+    "guest_display_name": "I**** R****",
+    "room_number": "319",
+    "floor": "Floor 3",
+    "description": "Night shift reception staff showed unprofessional attitude and sighed loudly when we requested extra keycards.",
+    "image_path": null,
+    "category": "Staff Behavior",
+    "subcategory": "Unprofessional Front Desk Attitude",
+    "department": "Front Office / HR",
+    "department_id": "DEPT-HR-FO",
+    "urgency": "High",
+    "sentiment": "Negative",
+    "summary": "Unprofessional attitude by night shift reception staff during keycard request.",
+    "status": "In Progress",
+    "priority": "High",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-HR-FO",
+      "department_name": "Front Office / HR",
+      "priority": "High",
+      "sla_hours": 1,
+      "assigned_at": "2026-11-27T23:45:00Z",
+      "assignment_reason": "Auto-assigned Staff Behavior category to Front Office / HR",
+      "escalation_required": true
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-11-27T23:40:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-11-27T23:45:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Assigned to Front Office / HR"
+      },
+      {
+        "status": "In Progress",
+        "timestamp": "2026-11-28T09:00:00Z",
+        "updated_by": "HR Lead",
+        "notes": "Reviewing shift log and coaching staff"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-11-27T23:40:00Z",
+    "updated_at": "2026-11-28T09:00:00Z",
+    "resolved_at": null
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-021",
+    "guest_name": "Siddharth Rao",
+    "guest_display_name": "S**** R**",
+    "room_number": "406",
+    "floor": "Floor 4",
+    "description": "Housekeeping attendant entered our room without waiting after knocking even though the latch was on.",
+    "image_path": null,
+    "category": "Staff Behavior",
+    "subcategory": "Privacy / Protocol Violation",
+    "department": "Front Office / HR",
+    "department_id": "DEPT-HR-FO",
+    "urgency": "Critical",
+    "sentiment": "Frustrated",
+    "summary": "Staff entered Room 406 abruptly without waiting for guest response.",
+    "status": "Assigned",
+    "priority": "Immediate",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-HR-FO",
+      "department_name": "Front Office / HR",
+      "priority": "Immediate",
+      "sla_hours": 1,
+      "assigned_at": "2026-11-30T10:25:00Z",
+      "assignment_reason": "Auto-assigned Staff Behavior category to Front Office / HR",
+      "escalation_required": true
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-11-30T10:22:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-11-30T10:25:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Immediate HR & Duty Manager escalation"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-11-30T10:22:00Z",
+    "updated_at": "2026-11-30T10:25:00Z",
+    "resolved_at": null
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-022",
+    "guest_name": "Hannah Abbott",
+    "guest_display_name": "H**** A****",
+    "room_number": "401",
+    "floor": "Floor 4",
+    "description": "Very weak shower water pressure and lukewarm water in the morning.",
+    "image_path": null,
+    "category": "Maintenance",
+    "subcategory": "Plumbing & Water Pressure",
+    "department": "Maintenance Department",
+    "department_id": "DEPT-MAINT",
+    "urgency": "Medium",
+    "sentiment": "Negative",
+    "summary": "Low shower water pressure and lukewarm water in Room 401.",
+    "status": "Resolved",
+    "priority": "Elevated",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-MAINT",
+      "department_name": "Maintenance Department",
+      "priority": "Elevated",
+      "sla_hours": 4,
+      "assigned_at": "2026-11-17T08:15:00Z",
+      "assignment_reason": "Auto-assigned Maintenance category to Maintenance Department",
+      "escalation_required": false
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-11-17T08:10:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-11-17T08:15:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Assigned to Maintenance"
+      },
+      {
+        "status": "Resolved",
+        "timestamp": "2026-11-17T11:30:00Z",
+        "updated_by": "Plumber",
+        "notes": "Descaled showerhead and adjusted mixer valve"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-11-17T08:10:00Z",
+    "updated_at": "2026-11-17T11:30:00Z",
+    "resolved_at": "2026-11-17T11:30:00Z"
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-023",
+    "guest_name": "Karan Oberoi",
+    "guest_display_name": "K**** O****",
+    "room_number": "405",
+    "floor": "Floor 4",
+    "description": "No hot water in the shower and the bathroom sink drains very slowly.",
+    "image_path": null,
+    "category": "Maintenance",
+    "subcategory": "Plumbing & Hot Water",
+    "department": "Maintenance Department",
+    "department_id": "DEPT-MAINT",
+    "urgency": "High",
+    "sentiment": "Frustrated",
+    "summary": "Missing hot water and slow sink drainage in Room 405.",
+    "status": "In Progress",
+    "priority": "High",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-MAINT",
+      "department_name": "Maintenance Department",
+      "priority": "High",
+      "sla_hours": 1,
+      "assigned_at": "2026-11-26T07:50:00Z",
+      "assignment_reason": "Auto-assigned Maintenance category to Maintenance Department",
+      "escalation_required": true
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-11-26T07:45:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-11-26T07:50:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Assigned to Maintenance"
+      },
+      {
+        "status": "In Progress",
+        "timestamp": "2026-11-26T08:20:00Z",
+        "updated_by": "Engineering",
+        "notes": "Checking Floor 4 hot water riser"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-11-26T07:45:00Z",
+    "updated_at": "2026-11-26T08:20:00Z",
+    "resolved_at": null
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-024",
+    "guest_name": "Chloe Martin",
+    "guest_display_name": "C**** M****",
+    "room_number": "412",
+    "floor": "Floor 4",
+    "description": "Shower water pressure drops suddenly to a trickle and turns cold mid-shower.",
+    "image_path": null,
+    "category": "Maintenance",
+    "subcategory": "Plumbing & Water Pressure",
+    "department": "Maintenance Department",
+    "department_id": "DEPT-MAINT",
+    "urgency": "High",
+    "sentiment": "Negative",
+    "summary": "Sudden water pressure and temperature drop in Room 412 shower.",
+    "status": "Submitted",
+    "priority": "High",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-MAINT",
+      "department_name": "Maintenance Department",
+      "priority": "High",
+      "sla_hours": 1,
+      "assigned_at": "2026-12-01T07:40:00Z",
+      "assignment_reason": "Auto-assigned Maintenance category to Maintenance Department",
+      "escalation_required": true
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-12-01T07:40:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-12-01T07:40:00Z",
+    "updated_at": "2026-12-01T07:40:00Z",
+    "resolved_at": null
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-025",
+    "guest_name": "Devansh Patel",
+    "guest_display_name": "D**** P****",
+    "room_number": "108",
+    "floor": "Floor 1",
+    "description": "Check-in took over 40 minutes due to billing system error and double pre-authorization on my card.",
+    "image_path": null,
+    "category": "Front Office",
+    "subcategory": "Check-in Delay & Billing Error",
+    "department": "Front Office Department",
+    "department_id": "DEPT-FO",
+    "urgency": "High",
+    "sentiment": "Frustrated",
+    "summary": "40-minute check-in delay with duplicate card pre-authorization.",
+    "status": "Resolved",
+    "priority": "High",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-FO",
+      "department_name": "Front Office Department",
+      "priority": "High",
+      "sla_hours": 1,
+      "assigned_at": "2026-11-13T15:32:00Z",
+      "assignment_reason": "Auto-assigned Front Office category to Front Office Department",
+      "escalation_required": true
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-11-13T15:30:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-11-13T15:32:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Assigned to Front Office"
+      },
+      {
+        "status": "Resolved",
+        "timestamp": "2026-11-13T16:40:00Z",
+        "updated_by": "Front Office Manager",
+        "notes": "Voided duplicate hold and sent receipt"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-11-13T15:30:00Z",
+    "updated_at": "2026-11-13T16:40:00Z",
+    "resolved_at": "2026-11-13T16:40:00Z"
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-026",
+    "guest_name": "Liam O'Connor",
+    "guest_display_name": "L**** O****",
+    "room_number": "210",
+    "floor": "Floor 2",
+    "description": "Incorrect minibar charges appeared on my folio invoice even though we never opened the minibar.",
+    "image_path": null,
+    "category": "Front Office",
+    "subcategory": "Billing Discrepancy",
+    "department": "Front Office Department",
+    "department_id": "DEPT-FO",
+    "urgency": "Medium",
+    "sentiment": "Negative",
+    "summary": "Incorrect minibar charges added to guest folio for Room 210.",
+    "status": "Closed",
+    "priority": "Elevated",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-FO",
+      "department_name": "Front Office Department",
+      "priority": "Elevated",
+      "sla_hours": 2,
+      "assigned_at": "2026-11-21T10:15:00Z",
+      "assignment_reason": "Auto-assigned Front Office category to Front Office Department",
+      "escalation_required": false
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-11-21T10:10:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-11-21T10:15:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Assigned to Front Office"
+      },
+      {
+        "status": "Resolved",
+        "timestamp": "2026-11-21T11:00:00Z",
+        "updated_by": "Billing Desk",
+        "notes": "Removed erroneous minibar charges"
+      },
+      {
+        "status": "Closed",
+        "timestamp": "2026-11-21T11:15:00Z",
+        "updated_by": "Front Office Manager",
+        "notes": "Updated invoice emailed"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-11-21T10:10:00Z",
+    "updated_at": "2026-11-21T11:15:00Z",
+    "resolved_at": "2026-11-21T11:00:00Z"
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-027",
+    "guest_name": "Zara Al-Mansoor",
+    "guest_display_name": "Z**** A****",
+    "room_number": "504",
+    "floor": "Floor 5",
+    "description": "Our room keycard stopped working twice today and locked us out in the corridor.",
+    "image_path": null,
+    "category": "Security",
+    "subcategory": "Keycard & Door Lock Access",
+    "department": "Security Department",
+    "department_id": "DEPT-SEC",
+    "urgency": "High",
+    "sentiment": "Frustrated",
+    "summary": "Repeated room keycard failure locking guest out of Room 504.",
+    "status": "Resolved",
+    "priority": "High",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-SEC",
+      "department_name": "Security Department",
+      "priority": "High",
+      "sla_hours": 1,
+      "assigned_at": "2026-11-24T19:02:00Z",
+      "assignment_reason": "Auto-assigned Security category to Security Department",
+      "escalation_required": true
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-11-24T19:00:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-11-24T19:02:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Assigned to Security"
+      },
+      {
+        "status": "Resolved",
+        "timestamp": "2026-11-24T19:25:00Z",
+        "updated_by": "Security Officer",
+        "notes": "Replaced lock battery and issued fresh keycards"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-11-24T19:00:00Z",
+    "updated_at": "2026-11-24T19:25:00Z",
+    "resolved_at": "2026-11-24T19:25:00Z"
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-028",
+    "guest_name": "Noah Takahashi",
+    "guest_display_name": "N**** T****",
+    "room_number": "509",
+    "floor": "Floor 5",
+    "description": "Door latch does not lock securely unless slammed hard, raising safety concerns.",
+    "image_path": null,
+    "category": "Security",
+    "subcategory": "Door Lock Malfunction",
+    "department": "Security Department",
+    "department_id": "DEPT-SEC",
+    "urgency": "Critical",
+    "sentiment": "Frustrated",
+    "summary": "Door latch failing to lock properly in Room 509.",
+    "status": "In Progress",
+    "priority": "Immediate",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-SEC",
+      "department_name": "Security Department",
+      "priority": "Immediate",
+      "sla_hours": 1,
+      "assigned_at": "2026-11-30T22:12:00Z",
+      "assignment_reason": "Auto-assigned Security category to Security Department",
+      "escalation_required": true
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-11-30T22:10:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-11-30T22:12:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Immediate Security dispatch"
+      },
+      {
+        "status": "In Progress",
+        "timestamp": "2026-11-30T22:20:00Z",
+        "updated_by": "Security Chief",
+        "notes": "Realigning strike plate with Maintenance"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-11-30T22:10:00Z",
+    "updated_at": "2026-11-30T22:20:00Z",
+    "resolved_at": null
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-029",
+    "guest_name": "Meera Iyer",
+    "guest_display_name": "M**** I***",
+    "room_number": "605",
+    "floor": "Floor 6",
+    "description": "Loud banging noise and shouting from the corridor outside our room past midnight.",
+    "image_path": null,
+    "category": "Security",
+    "subcategory": "Corridor Noise Disturbance",
+    "department": "Security Department",
+    "department_id": "DEPT-SEC",
+    "urgency": "High",
+    "sentiment": "Negative",
+    "summary": "Late-night noise disturbance in Floor 6 corridor outside Room 605.",
+    "status": "Resolved",
+    "priority": "High",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-SEC",
+      "department_name": "Security Department",
+      "priority": "High",
+      "sla_hours": 1,
+      "assigned_at": "2026-11-28T00:38:00Z",
+      "assignment_reason": "Auto-assigned Security category to Security Department",
+      "escalation_required": true
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-11-28T00:35:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-11-28T00:38:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Assigned to Security"
+      },
+      {
+        "status": "Resolved",
+        "timestamp": "2026-11-28T00:50:00Z",
+        "updated_by": "Night Security",
+        "notes": "Patrol dispersed corridor noise"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-11-28T00:35:00Z",
+    "updated_at": "2026-11-28T00:50:00Z",
+    "resolved_at": "2026-11-28T00:50:00Z"
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-030",
+    "guest_name": "Benjamin Kim",
+    "guest_display_name": "B**** K**",
+    "room_number": "302",
+    "floor": "Floor 3",
+    "description": "Wi-Fi signal keeps disconnecting every few minutes during my video call.",
+    "image_path": null,
+    "category": "Other",
+    "subcategory": "Wi-Fi & Connectivity",
+    "department": "Guest Relations Department",
+    "department_id": "DEPT-GR",
+    "urgency": "Medium",
+    "sentiment": "Negative",
+    "summary": "Intermittent Wi-Fi disconnection in Room 302.",
+    "status": "Assigned",
+    "priority": "Elevated",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-GR",
+      "department_name": "Guest Relations Department",
+      "priority": "Elevated",
+      "sla_hours": 4,
+      "assigned_at": "2026-11-29T14:05:00Z",
+      "assignment_reason": "Auto-assigned Other category to Guest Relations Department",
+      "escalation_required": false
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-11-29T14:00:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-11-29T14:05:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Assigned to Guest Relations / IT"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-11-29T14:00:00Z",
+    "updated_at": "2026-11-29T14:05:00Z",
+    "resolved_at": null
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-031",
+    "guest_name": "Tara Deshmukh",
+    "guest_display_name": "T**** D****",
+    "room_number": "310",
+    "floor": "Floor 3",
+    "description": "Air conditioner leaks water onto the carpet and the room still feels warm.",
+    "image_path": null,
+    "category": "Maintenance",
+    "subcategory": "HVAC / Air Conditioning",
+    "department": "Maintenance Department",
+    "department_id": "DEPT-MAINT",
+    "urgency": "Critical",
+    "sentiment": "Frustrated",
+    "summary": "AC leaking water onto carpet and failing to cool in Room 310.",
+    "status": "In Progress",
+    "priority": "Immediate",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-MAINT",
+      "department_name": "Maintenance Department",
+      "priority": "Immediate",
+      "sla_hours": 1,
+      "assigned_at": "2026-12-01T16:02:00Z",
+      "assignment_reason": "Auto-assigned Maintenance category to Maintenance Department",
+      "escalation_required": true
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-12-01T16:00:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-12-01T16:02:00Z",
+        "updated_by": "Auto-Router",
+        "notes": "Escalated to Maintenance"
+      },
+      {
+        "status": "In Progress",
+        "timestamp": "2026-12-01T16:15:00Z",
+        "updated_by": "Chief Engineer",
+        "notes": "Clearing clogged condensate drain line"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-12-01T16:00:00Z",
+    "updated_at": "2026-12-01T16:15:00Z",
+    "resolved_at": null
+  },
+  {
+    "complaint_id": "CMP-SAMPLE-032",
+    "guest_name": "Grace Walker",
+    "guest_display_name": "G**** W****",
+    "room_number": "203",
+    "floor": "Floor 2",
+    "description": "Found dirty towels and an uncleaned coffee mug in the room when arriving.",
+    "image_path": null,
+    "category": "Housekeeping",
+    "subcategory": "Room Turnover Cleanliness",
+    "department": "Housekeeping Department",
+    "department_id": "DEPT-HK",
+    "urgency": "High",
+    "sentiment": "Frustrated",
+    "summary": "Used towels and unwashed mug left from previous stay in Room 203.",
+    "status": "Submitted",
+    "priority": "High",
+    "classification_source": "sample_dataset",
+    "assignment": {
+      "department_id": "DEPT-HK",
+      "department_name": "Housekeeping Department",
+      "priority": "High",
+      "sla_hours": 1,
+      "assigned_at": "2026-12-02T05:30:00Z",
+      "assignment_reason": "Auto-assigned Housekeeping category to Housekeeping Department",
+      "escalation_required": true
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-12-02T05:30:00Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint submitted"
+      }
+    ],
+    "is_sample_data": true,
+    "created_at": "2026-12-02T05:30:00Z",
+    "updated_at": "2026-12-02T05:30:00Z",
+    "resolved_at": null
+  }
+]

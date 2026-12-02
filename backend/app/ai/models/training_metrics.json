@@ -1,0 +1,159 @@
+{
+  "trained_at": "2026-12-02T06:40:38.886986Z",
+  "dataset_total_samples": 275,
+  "train_test_split": "80% train / 20% stratified test",
+  "embedding_model": "all-MiniLM-L6-v2",
+  "models": {
+    "category_classifier": {
+      "train_samples": 220,
+      "test_samples": 55,
+      "num_classes": 8,
+      "classes": [
+        "Food and Beverage",
+        "Front Office",
+        "Housekeeping",
+        "Maintenance",
+        "Other",
+        "Room Service",
+        "Security",
+        "Staff Behavior"
+      ],
+      "train_accuracy": 0.9955,
+      "test_accuracy": 0.9636,
+      "test_accuracy_percent": 96.36,
+      "weighted_f1": 0.9635,
+      "macro_f1": 0.9612,
+      "cv_5fold_mean_accuracy": 0.9055,
+      "cv_5fold_std": 0.048,
+      "per_class_f1": {
+        "Food and Beverage": 0.9231,
+        "Front Office": 0.9091,
+        "Housekeeping": 1.0,
+        "Maintenance": 1.0,
+        "Other": 1.0,
+        "Room Service": 0.8571,
+        "Security": 1.0,
+        "Staff Behavior": 1.0
+      },
+      "algorithm": "all-MiniLM-L6-v2 + LogisticRegression(balanced)"
+    },
+    "subcategory_classifier": {
+      "train_samples": 220,
+      "test_samples": 55,
+      "num_classes": 11,
+      "classes": [
+        "Access Control, Locks & Safety",
+        "Amenities & Facility Requests",
+        "Check-in, Billing & Reception",
+        "Dining Quality & Dietary Accuracy",
+        "Electrical & Room Fixtures",
+        "HVAC / Air Conditioning",
+        "In-Room Dining Delay & Accuracy",
+        "Linen & Room Cleanliness",
+        "Plumbing & Water Supply",
+        "Staff Conduct & Professionalism",
+        "Wi-Fi & Connectivity"
+      ],
+      "train_accuracy": 1.0,
+      "test_accuracy": 0.8364,
+      "test_accuracy_percent": 83.64,
+      "weighted_f1": 0.8346,
+      "macro_f1": 0.8318,
+      "cv_5fold_mean_accuracy": 0.9091,
+      "cv_5fold_std": 0.0364,
+      "per_class_f1": {
+        "Access Control, Locks & Safety": 0.6,
+        "Amenities & Facility Requests": 0.8,
+        "Check-in, Billing & Reception": 0.9091,
+        "Dining Quality & Dietary Accuracy": 0.9091,
+        "Electrical & Room Fixtures": 0.5714,
+        "HVAC / Air Conditioning": 1.0,
+        "In-Room Dining Delay & Accuracy": 0.9231,
+        "Linen & Room Cleanliness": 0.7143,
+        "Plumbing & Water Supply": 0.8,
+        "Staff Conduct & Professionalism": 0.9231,
+        "Wi-Fi & Connectivity": 1.0
+      },
+      "algorithm": "all-MiniLM-L6-v2 + LogisticRegression(balanced)"
+    },
+    "urgency_predictor": {
+      "train_samples": 220,
+      "test_samples": 55,
+      "num_classes": 4,
+      "classes": [
+        "Critical",
+        "High",
+        "Low",
+        "Medium"
+      ],
+      "train_accuracy": 0.9955,
+      "test_accuracy": 0.6182,
+      "test_accuracy_percent": 61.82,
+      "weighted_f1": 0.6248,
+      "macro_f1": 0.6143,
+      "cv_5fold_mean_accuracy": 0.4909,
+      "cv_5fold_std": 0.0304,
+      "per_class_f1": {
+        "Critical": 0.5263,
+        "High": 0.619,
+        "Low": 0.6667,
+        "Medium": 0.6452
+      },
+      "algorithm": "all-MiniLM-L6-v2 + TF-IDF + LogisticRegression(balanced)"
+    },
+    "sentiment_analyzer": {
+      "train_samples": 220,
+      "test_samples": 55,
+      "num_classes": 4,
+      "classes": [
+        "Frustrated",
+        "Negative",
+        "Neutral",
+        "Positive"
+      ],
+      "train_accuracy": 1.0,
+      "test_accuracy": 0.4364,
+      "test_accuracy_percent": 43.64,
+      "weighted_f1": 0.4424,
+      "macro_f1": 0.494,
+      "cv_5fold_mean_accuracy": 0.5636,
+      "cv_5fold_std": 0.0501,
+      "per_class_f1": {
+        "Frustrated": 0.4348,
+        "Negative": 0.3913,
+        "Neutral": 0.4,
+        "Positive": 0.75
+      },
+      "algorithm": "all-MiniLM-L6-v2 + TF-IDF + LogisticRegression(balanced)"
+    },
+    "complaint_dna_clustering": {
+      "recommended_eps": 0.44,
+      "min_samples": 2,
+      "clusters_found": 30,
+      "clustered_ratio": 0.4655,
+      "silhouette_score": 0.2504,
+      "adjusted_rand_index": 0.5528
+    },
+    "operations_predictors": {
+      "total_resolved_samples": 244,
+      "train_samples": 195,
+      "test_samples": 49,
+      "sla_breach_positive_rate": 0.1557,
+      "resolution_time_regressor": {
+        "algorithm": "RandomForestRegressor (n_estimators=250)",
+        "mae_hours": 0.357,
+        "rmse_hours": 0.5232,
+        "r2_score": 0.5487,
+        "within_1_hour_accuracy": 0.9388,
+        "within_1_hour_accuracy_percent": 93.88
+      },
+      "sla_breach_classifier": {
+        "algorithm": "RandomForestClassifier (n_estimators=250, balanced)",
+        "test_accuracy": 0.898,
+        "test_accuracy_percent": 89.8,
+        "weighted_f1": 0.9003,
+        "roc_auc": 0.8811
+      }
+    }
+  }
+}
