@@ -5,9 +5,16 @@ React + Vite frontend implementing user-side authentication (`Login`, `Register`
 ## Run Locally
 
 ```bash
-cd Staylytics/frontend
+cd frontend
 npm install
 npm run dev
 ```
 
-Frontend runs on `http://localhost:5173` and connects to `http://localhost:8000` (override with `VITE_API_BASE_URL` in `.env`).
+Start the backend separately from the repository root:
+
+```bash
+cd backend
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+The frontend runs on `http://localhost:5173`. Its `/api` requests are forwarded by Vite to the backend at `http://localhost:8000`. Set `VITE_API_BASE_URL` in `.env` only when using a different API URL.

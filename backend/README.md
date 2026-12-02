@@ -17,7 +17,7 @@ FastAPI backend for guest complaint intake, AI classification, automatic departm
 ## Setup Instructions
 
 ```bash
-cd Staylytics/backend
+cd backend
 python -m venv .venv
 # Windows PowerShell:
 .\.venv\Scripts\Activate.ps1
@@ -39,8 +39,8 @@ GEMINI_API_KEY=your_gemini_api_key_here
 ## Running the Backend
 
 ```bash
-cd Staylytics/backend
-.\.venv\Scripts\uvicorn.exe app.main:app --reload --host 0.0.0.0 --port 8000
+cd backend
+python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000
 ```
 
 Interactive API documentation is available at:
@@ -50,8 +50,8 @@ Interactive API documentation is available at:
 ## Running Tests
 
 ```bash
-cd Staylytics/backend
-.\.venv\Scripts\pytest.exe -v
+cd backend
+python -m pytest -v
 ```
 
 ## Key API Endpoints
