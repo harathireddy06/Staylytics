@@ -37,5 +37,18 @@
     "is_demo_user": true,
     "created_at": "2026-12-02T06:29:41.014583Z",
     "updated_at": "2026-12-02T06:29:41.014583Z"
+  },
+  {
+    "user_id": "USR-20261202-F7007B",
+    "full_name": "sameer",
+    "email": "abc@gmail.com",
+    "password_hash": "$2b$12$uE45GUf.srRk3tY5zhJ9/OVyK1xcyoNPJWEzoynimM7N5y8ZulOs6",
+    "role": "guest",
+    "room_number": "305",
+    "department": null,
+    "is_active": true,
+    "is_demo_user": false,
+    "created_at": "2026-12-02T07:40:39.350638Z",
+    "updated_at": "2026-12-02T07:40:39.350638Z"
   }
 ]

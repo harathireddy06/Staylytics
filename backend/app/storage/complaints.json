@@ -1614,5 +1614,58 @@
     "created_at": "2026-12-02T05:30:00Z",
     "updated_at": "2026-12-02T05:30:00Z",
     "resolved_at": null
+  },
+  {
+    "complaint_id": "CMP-20261202-6EFEF9",
+    "submitted_by_user_id": "USR-20261202-F7007B",
+    "guest_name": "sameer",
+    "guest_display_name": "s****",
+    "room_number": "305",
+    "floor": "Floor 3",
+    "description": "Ac not working",
+    "image_path": null,
+    "category": "Maintenance",
+    "subcategory": "HVAC / Air Conditioning",
+    "department": "Maintenance Department",
+    "department_id": "DEPT-MAINT",
+    "urgency": "Critical",
+    "sentiment": "Frustrated",
+    "summary": "Room 305: Ac not working",
+    "status": "Assigned",
+    "priority": "Immediate",
+    "classification_source": "local_ml_model",
+    "assignment": {
+      "department_id": "DEPT-MAINT",
+      "department_name": "Maintenance Department",
+      "priority": "Immediate",
+      "sla_hours": 1,
+      "assigned_at": "2026-12-02T07:40:59.747763Z",
+      "assignment_reason": "Auto-assigned Maintenance complaint with Critical urgency to Maintenance Department.",
+      "escalation_required": true
+    },
+    "status_history": [
+      {
+        "status": "Submitted",
+        "timestamp": "2026-12-02T07:40:51.003478Z",
+        "updated_by": "Guest Portal",
+        "notes": "Complaint received and validated."
+      },
+      {
+        "status": "Assigned",
+        "timestamp": "2026-12-02T07:40:51.003478Z",
+        "updated_by": "Auto-Router",
+        "notes": "Auto-assigned Maintenance complaint with Critical urgency to Maintenance Department."
+      }
+    ],
+    "ml_predictions": {
+      "predicted_resolution_hours": 0.89,
+      "sla_breach_probability": 0.285,
+      "predicted_sla_breach": false,
+      "model_source": "RandomForest (local trained)"
+    },
+    "is_sample_data": false,
+    "created_at": "2026-12-02T07:40:51.003478Z",
+    "updated_at": "2026-12-02T07:40:51.003478Z",
+    "resolved_at": null
   }
 ]

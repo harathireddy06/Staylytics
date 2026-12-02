@@ -8,5 +8,65 @@
     "created_at": "2026-12-02T06:29:42.054246Z",
     "expires_at": "2026-12-09T06:29:42.054090Z",
     "revoked_at": null
+  },
+  {
+    "session_id": "SES-20261202-837636",
+    "user_id": "USR-20261202-F7007B",
+    "role": "guest",
+    "refresh_jti": "cd03ec9110774ab3a7cf6d0c49fd00b6",
+    "revoked": false,
+    "created_at": "2026-12-02T07:40:39.629485Z",
+    "expires_at": "2026-12-09T07:40:39.629331Z",
+    "revoked_at": null
+  },
+  {
+    "session_id": "SES-20261202-F9D63A",
+    "user_id": "USR-20261202-F7007B",
+    "role": "guest",
+    "refresh_jti": "027e737d3a294ea59b1e5fa4b0523deb",
+    "revoked": true,
+    "created_at": "2026-12-02T07:42:03.843581Z",
+    "expires_at": "2026-12-09T07:42:03.843421Z",
+    "revoked_at": "2026-12-02T07:42:08.801735Z"
+  },
+  {
+    "session_id": "SES-20261202-EBBFA6",
+    "user_id": "USR-DEMO-STAFF",
+    "role": "staff",
+    "refresh_jti": "8e8bf00d80844faba076fb5b01fe2ade",
+    "revoked": true,
+    "created_at": "2026-12-02T07:44:46.509439Z",
+    "expires_at": "2026-12-09T07:44:46.509364Z",
+    "revoked_at": "2026-12-02T07:45:20.413718Z"
+  },
+  {
+    "session_id": "SES-20261202-6DDD3D",
+    "user_id": "USR-DEMO-MGR",
+    "role": "manager",
+    "refresh_jti": "d2c30033f44b41d0a60f4d40723aa2bd",
+    "revoked": true,
+    "created_at": "2026-12-02T07:45:25.351139Z",
+    "expires_at": "2026-12-09T07:45:25.351073Z",
+    "revoked_at": "2026-12-02T07:46:59.298140Z"
+  },
+  {
+    "session_id": "SES-20261202-6161E4",
+    "user_id": "USR-DEMO-STAFF",
+    "role": "staff",
+    "refresh_jti": "97042cf3f4b54e53bdab2d877e921064",
+    "revoked": true,
+    "created_at": "2026-12-02T07:47:04.218681Z",
+    "expires_at": "2026-12-09T07:47:04.218625Z",
+    "revoked_at": "2026-12-02T07:48:07.689450Z"
+  },
+  {
+    "session_id": "SES-20261202-339F9C",
+    "user_id": "USR-DEMO-MGR",
+    "role": "manager",
+    "refresh_jti": "1df83c87dd184cfab73f6fc3df50008f",
+    "revoked": false,
+    "created_at": "2026-12-02T07:48:11.318829Z",
+    "expires_at": "2026-12-09T07:48:11.318774Z",
+    "revoked_at": null
   }
 ]
